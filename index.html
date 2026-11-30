@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brackenwatch · תוכנית אב לשנה · v2 (פאץ' 30.11)</title>
+<style>
+:root{--bg:#0c0a09;--bg2:#13100e;--card:#1a1512;--card2:#211a15;--line:#3b2f25;--gold:#e0b06a;--gold2:#f3d39a;--ember:#d9733f;--red:#c2523c;--green:#86b56f;--blue:#6fa3d6;--purple:#a685d9;--txt:#ece4d8;--mute:#a89a88}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#2a1a10 0,transparent 60%),var(--bg);color:var(--txt);font:17px/1.7 "Segoe UI",Arial,sans-serif}
+a{color:var(--gold)}
+.ltr{direction:ltr;unicode-bidi:embed;display:inline-block}
+/* hero */
+.hero{position:relative;min-height:86vh;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0c0a09 4%,rgba(12,10,9,.55) 45%,rgba(12,10,9,.05) 75%)}
+.hero .in{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:0 32px 56px;width:100%}
+.kicker{letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-size:13px}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:64px;line-height:1.05;margin:8px 0 10px;color:#fff;text-shadow:0 4px 30px #000}
+.hero p{max-width:820px;font-size:20px;color:#efe6da;text-shadow:0 2px 12px #000}
+.pill{display:inline-block;border:1px solid var(--gold);color:var(--gold2);border-radius:30px;padding:3px 14px;margin:4px 0 0 8px;font-size:14px;background:rgba(0,0,0,.35)}
+/* layout */
+.layout{display:grid;grid-template-columns:270px 1fr;gap:34px;max-width:1360px;margin:0 auto;padding:30px 28px 120px}
+nav.side{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 10px}
+nav.side b{display:block;color:var(--gold);padding:4px 12px 8px;font-size:14px;letter-spacing:1px}
+nav.side a{display:block;color:var(--txt);text-decoration:none;padding:5px 12px;border-radius:8px;font-size:15px}
+nav.side a:hover{background:var(--card2);color:var(--gold2)}
+nav.side a .n{color:var(--gold);display:inline-block;width:26px}
+main{min-width:0}
+section{padding-top:18px}
+h2{font-family:Georgia,serif;font-size:34px;color:var(--gold2);margin:58px 0 6px;font-weight:normal}
+h2 .n{color:var(--ember);margin-left:10px;font-size:24px}
+.lead{color:var(--mute);margin:0 0 20px;font-size:17px}
+h3{font-size:21px;margin:26px 0 8px;color:#fff}
+h4{margin:14px 0 4px;color:var(--gold)}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:14px 0}
+.card.gold{border-color:var(--gold);box-shadow:0 0 0 1px rgba(224,176,106,.15),0 10px 40px rgba(0,0,0,.35)}
+.card.red{border-color:#6b2b20}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat .v{font-size:30px;font-weight:700;color:var(--gold2);font-family:Georgia,serif}
+.stat .l{color:var(--mute);font-size:14px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:9px 11px;text-align:right;vertical-align:top}
+th{color:var(--gold);background:#16110d;font-weight:600}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;padding:0 9px;border-radius:20px;font-size:13px;margin:2px 0 2px 4px;white-space:nowrap}
+.ok{background:#1f3219;color:#9fd486}.no{background:#3a1b16;color:#f08a73}.mid{background:#3a3016;color:#e6c46a}.info{background:#17283a;color:#8fbfec}
+figure{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figure img{width:100%;display:block;cursor:zoom-in}
+figcaption{padding:10px 16px;color:var(--mute);font-size:15px}
+figcaption b{color:var(--gold2)}
+.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:6px;margin-left:6px;vertical-align:middle}
+.b-real{background:#1f3219;color:#9fd486}.b-mock{background:#2c2140;color:#c8b2f0}
+ul{margin:6px 0;padding-right:22px}
+li{margin:3px 0}
+.small{font-size:14px;color:var(--mute)}
+.quote{border-right:3px solid var(--gold);padding:6px 16px;margin:12px 0;color:#f3e6cf;font-family:Georgia,serif;font-size:19px;background:rgba(224,176,106,.05)}
+.timeline{position:relative;margin:20px 0;padding-right:26px}
+.timeline:before{content:"";position:absolute;right:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--ember),#5a3a7a)}
+.tl{position:relative;margin:0 0 18px}
+.tl:before{content:"";position:absolute;right:-24px;top:10px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
+.tl .when{color:var(--ember);font-weight:700}
+.est{color:#e6c46a;font-size:13px}
+.src{font-size:13px;color:var(--mute)}
+.src a{color:#b99a6c}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.flow span{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.flow i{color:var(--gold);font-style:normal}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out}
+.lightbox img{max-width:96vw;max-height:94vh;border-radius:8px}
+footer{color:var(--mute);text-align:center;padding:40px;border-top:1px solid var(--line)}
+@media (max-width:1000px){.layout{grid-template-columns:1fr}nav.side{position:static;max-height:none}.grid2,.grid3,.grid4{grid-template-columns:1fr}.hero h1{font-size:42px}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c0a09">
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+.tw table{margin:0;min-width:520px}
+#tocbtn,#tocbg{display:none}
+@media (max-width:1000px){
+ body{font-size:16px;line-height:1.65}
+ .hero{min-height:62vh}
+ .hero .in{padding:0 18px 30px}
+ .hero h1{font-size:34px}
+ .hero p{font-size:16px}
+ .pill{font-size:12px;padding:2px 10px}
+ .layout{padding:14px 14px 90px;gap:0}
+ nav.side{position:fixed;top:0;bottom:0;right:0;width:84vw;max-width:340px;max-height:none;z-index:60;border-radius:0;
+   transform:translateX(105%);transition:transform .25s ease;padding:18px 8px 80px;overflow-y:auto}
+ body.toc nav.side{transform:none}
+ nav.side a{padding:9px 12px;font-size:16px}
+ #tocbg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:55}
+ body.toc #tocbg{display:block}
+ #tocbtn{display:flex;align-items:center;gap:6px;position:fixed;bottom:16px;left:16px;z-index:70;background:var(--gold);color:#1a120b;
+   border:0;border-radius:28px;padding:11px 18px;font:700 15px "Segoe UI",Arial,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+ h2{font-size:26px;margin:40px 0 6px}
+ h2 .n{font-size:19px}
+ h3{font-size:19px}
+ .card{padding:14px 15px}
+ .stat .v{font-size:22px}
+ th,td{padding:7px 8px;font-size:14px}
+ .quote{font-size:17px}
+ figcaption{font-size:14px;padding:8px 12px}
+ .flow span{padding:5px 9px;font-size:14px}
+ ul,ol{padding-right:18px}
+ section{scroll-margin-top:10px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<img src="img/mock/01_keyart.jpg" alt="key art">
+<div class="in">
+<div class="kicker">Flint · Master Plan v2 · פאץ' 30.11.2026</div>
+<h1>Brackenwatch<br><span style="font-size:.5em;color:var(--gold2)">תוכנית אב לשנה: עולם, קוויסטים, כלכלה, שרתים, כסף ושיווק</span></h1>
+<p>MMORPG תלת־ממדי שרץ בדפדפן. כפר חם ויער ישן מצד אחד, קריפטות ודנג'נים אפלים מצד שני. בסגנון RuneScape מבחינת הגישה (לינק אחד, בלי התקנה), וברוח The Witcher 3 מבחינת הסיפור.</p>
+<span class="pill" style="border-color:#d9733f;color:#ffd0b0">חדש: פאץ' 30.11 מההודעה הקולית, פרקים P0–P8</span><span class="pill">מוקאפים: GPT Image דרך המנוי שלך</span><span class="pill">צילומים אמיתיים מהבילד R08</span><span class="pill">מספרי שרת מבדיקת עומס אמיתית</span>
+</div>
+</header>
+
+<div class="layout">
+<nav class="side"><a href="#resume-nov30"><b>30.11</b> חידוש העבודה אחרי העצירה ב־30.11</a>
+<b>חדש: פאץ' 30.11</b>
+<a href="#p0"><span class="n">P</span>מה חדש</a>
+<a href="#p1"><span class="n">P1</span>סגנון WoW Classic</a>
+<a href="#p2"><span class="n">P2</span>דנג'נים כ-Instance</a>
+<a href="#p3"><span class="n">P3</span>גילדות</a>
+<a href="#p4"><span class="n">P4</span>מקצועות ומיני־גיימס</a>
+<a href="#p5"><span class="n">P5</span>שמירה ושרת</a>
+<a href="#p6"><span class="n">P6</span>ממשק ומסך בחירה</a>
+<a href="#p7"><span class="n">P7</span>יער ובתים</a>
+<a href="#p8"><span class="n">P8</span>מה אני צריך ממך</a>
+<b style="margin-top:12px">התוכנית (v1)</b>
+<a href="#bottom"><span class="n">0</span>השורה התחתונה</a>
+<a href="#now"><span class="n">1</span>איפה אנחנו היום</a>
+<a href="#style"><span class="n">2</span>סגנון: חם אבל גריטי</a>
+<a href="#world"><span class="n">3</span>העולם לאורך שנה</a>
+<a href="#quests"><span class="n">4</span>קוויסטים ודיאלוגים</a>
+<a href="#story"><span class="n">5</span>כיווני סיפור</a>
+<a href="#combat"><span class="n">6</span>קרב, אויבים ובוסים</a>
+<a href="#skills"><span class="n">7</span>סקילים בסגנון RuneScape</a>
+<a href="#economy"><span class="n">8</span>כלכלה, כסף וטריידינג</a>
+<a href="#money"><span class="n">9</span>מוניטיזציה (F2P)</a>
+<a href="#steam"><span class="n">10</span>Steam ופורטלים</a>
+<a href="#markets"><span class="n">11</span>שווקים: מערב ומזרח</a>
+<a href="#servers"><span class="n">12</span>שרתים: כמה עולה, כמה שחקנים</a>
+<a href="#tech"><span class="n">13</span>טכנולוגיה בדפדפן</a>
+<a href="#packs"><span class="n">14</span>The Dungeons ו-Castle Pack</a>
+<a href="#marketing"><span class="n">15</span>שיווק בלי תקציב</a>
+<a href="#roadmap"><span class="n">16</span>מפת דרכים: 12 חודשים</a>
+<a href="#ai"><span class="n">17</span>מכונת התוכן (AI)</a>
+<a href="#names"><span class="n">18</span>שמות למשחק</a>
+<a href="#decide"><span class="n">19</span>מה אני צריך ממך</a>
+</nav>
+
+<main>
+<section id="resume-nov30"><h2>חידוש העבודה אחרי העצירה ב־30.11</h2><p><strong>עדכון מהגרסה המקומית:</strong> רוזה מציעה את A Place at the Table בפונדק. המסלול עובר בגשר ובחצר הטירה. פתח העץ בחצר מוביל לחדר עיגול הזימון המקורי של THE DUNGEONS, והסולם מחזיר לחצר. ארבע תתי־המפות זמינות בתצוגת הדמו. השלב הבא הוא הליכה בין המפלסים ומפגש עם אויבים מעבר לסורג.</p>
+<ol>
+<li><strong>הכפר והקרב הראשון.</strong> המסלול מתחיל בשוק ובנותני המשימות. שומרים ותושבים בכפר, מחנות אויבים מעבר לשער. נבדוק אם שחקן חדש מגלה את המחנה הראשון דרך משימה ומצליח לחזור לעיר בחיים.</li>
+<li><strong>שלוש מחלקות.</strong> נבדוק ארבע פעולות ברמה 1 לכל מחלקה, זאב ודוב לצייד, הטלות אש וקרח לקוסם, חרב ומגן לאביר. בעיר ג׳רארד במנוחה עם הציוד על הגב. נצלם לכל מחלקה מפגש רציף במהירות המקורית, כולל המשאבים, הפגיעה והתגובה של האויב.</li>
+<li><strong>טאלנטים.</strong> לכל עץ צריכה להיות בחירה שמשנה את אופן המשחק. דוגמאות לניסוי הן פיצול בין ירייה מדויקת לפקודה לחיה, בין שרשרת ברקים לשליטה בקרח ובין חסימה להסתערות. נבדוק רכישת יכולת, גרירה לגלגל, שימוש ושמירה אחרי כניסה מחדש.</li>
+<li><strong>העולם הפתוח.</strong> משער הכפר עולים דרך היער אל טופוגרפיית הטירה. נבדוק הליכה רציפה, שערים, חצר, חומות ומצלמה. נכוון את הבתים, הקרקע והמים בתמונות מאותה מצלמה. שתי חלופות העצים יישארו זמינות להשוואה.</li>
+<li><strong>THE DUNGEONS.</strong> נשתמש בהצבות ממפת הדמו המקורית, לרבות מדרגות, גשרים וחדרי מעבר. עיגול הזימון נשאר נקודת מפגש. לפני שילוב נבדוק קנה מידה, אור, התנגשות וחזרת שתי דמויות מאותו מופע לשטח הפתוח.</li>
+<li><strong>תאורה ושחרור.</strong> כפתור לבוקר, צהריים, ערב ולילה ליד המפה. נבדוק קריאות של הדרך, הדמות וסימני המשימה בכל מצב, זמן טעינה וקצב פריימים. נריץ בדיקת שני לקוחות ונביא לאישור גרסה לפני פרסום.</li>
+</ol>
+<h3>מפת דרכים לשנה</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>תקופה</th>
+<th>מה השחקן יקבל</th>
+<th>מה נבדוק</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>חודשים 1–3</td>
+<td>כפר, יער וטירה ראשונה. משימת היעלמות של שליח מסתעפת בין מעקב אחר עקבות לבין תשאול שומר.</td>
+<td>האם שחקן חדש יוצא מהכפר בלי הכוונה חיצונית, מסיים קרב ומבין היכן לפדות את הפרס.</td>
+</tr>
+<tr>
+<td>חודשים 4–6</td>
+<td>דנג׳ן קבוצתי ראשון וחוזים לגילדות. משימת שיירה מחברת בין סוחרי הכפר לדרך הצפונית.</td>
+<td>כניסה משותפת, חלוקת תגמול, חזרה אחרי ניתוק וזמן המתנה לקבוצה.</td>
+</tr>
+<tr>
+<td>חודשים 7–9</td>
+<td>חבל ספר מתקדם עם אזור חם ליישוב ומכרות אפלים. בחירת גילדה משנה סוף של שרשרת משימות.</td>
+<td>כמה שחקנים חוזרים לגילדה בשבוע הבא וכמה משלימים מסלול שני.</td>
+</tr>
+<tr>
+<td>חודשים 10–12</td>
+<td>בטא פתוחה בחינם. ניסוי בחבילה קוסמטית אחת, למשל גלימת גילדה, סמל למגן ומראה לחיית ליווי.</td>
+<td>עלות אירוח לשחקן פעיל, שיעור רכישה והאם הכנסות הקוסמטיקה מכסות את השרת.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>הפצה ותשתית</h3>
+<p>מתחילים עם המשפיענים של תומס ועם סרטון משחק קצר שאפשר להבין בלי קריינות. נבחן בנפרד קטע של חיית הצייד וחשיפת הדנג׳ן ב־TikTok, YouTube Shorts ו־Instagram Reels. בקבוצות פייסבוק מתאימות נבקש משוב ממוקד באישור מנהלי הקבוצה. ב־Pinterest ננסה תמונות של הטירה והכפר. לכל ערוץ יהיה קישור מדידה משלו. נמדוד מעבר מצפייה לכניסה למשחק ולקרב ראשון. העלאה לציבור והוצאה כספית טעונות אישור תומס.</p>
+<p>בתקציבי 30, 50, 60 ו־100 דולר לחודש נבחן בנפרד אזור יחיד צפוף ומספר מופעים מקבילים. מחיר החבילה לבדו אינו קובע קיבולת. לכל מכונה נרשום מעבד, זיכרון, תעבורה, מספר מחוברים, זמן tick באחוזון 95 והשהיית פעולה. הטווחים בפרק השרתים של תוכנית האב הם אומדנים. קיבולת מאומתת תירשם רק לאחר הרצה על מפרט היעד.</p></section>
+
+<!-- PATCH v2 (30.11, from Thomas's 17:47 voice message) -->
+<section id="p0">
+<h2><span class="n">P</span>פאץ' 30.11: מה חדש בגרסה הזאת</h2>
+<p class="lead">כל מה שביקשת בהודעה הקולית של הבוקר (17:47 דקות, 05:51). כל השאר בתוכנית נשאר כמו ב-v1, למטה, מפרק 0. מה שמסומן <span class="tag ok">בסבב הזה</span> אני בונה עד 17:49 היום. מה שמסומן <span class="tag info">תוכנית</span> נכנס למפת הדרכים.</p>
+<div class="card gold">
+<ol>
+<li><b>סגנון בגובה של WoW Classic</b> <span class="tag info">החלטה שלך</span>: עולם אחד עם סגנון אחד, ציורי ומוגזם קצת, שבנוי מנכסים שלנו (Blender + AI) ולא מערבב חבילות שלא מתאימות זו לזו. בדפדפן זה דווקא הכיוון שהכי מתאים לנו. שלוש אפשרויות בפרק P1.</li>
+<li><b>דנג'נים וערים נסתרות כ-Instance</b> <span class="tag ok">בסבב הזה: Sunken Crypts</span>: עותק פרטי לכל קבוצה של עד 5 שחקנים, ובהמשך ריידים של 10, 20 ו-40. בדפדפן זה עוזר עוד יותר מאשר במשחק מותקן. ההסבר בפרק P2.</li>
+<li><b>גילדות בסגנון Morrowind ו-Oblivion</b> <span class="tag info">תוכנית</span>: לוחמים, קוסמים, גנבים, מתנקשים, ציידים, סוחרים ומסדר האור. לכל גילדה קו סיפור בעומק של Witcher 3, עם דרגות, אולם משלה ובחירות. פרק P3.</li>
+<li><b>מקצועות עם מיני־גיימס בסגנון Kingdom Come 2</b> <span class="tag info">תוכנית, לא בסבב הזה</span>: נפח, אנצ'נטר, צורף ואלכימאי. איכות התוצר תלויה במיומנות של השחקן במיני־גיים. פרק P4.</li>
+<li><b>שמירת התקדמות ושרת</b> <span class="tag mid">חלק כבר קיים</span>: כל דמות כבר נשמרת היום בשרת. מה שחסר הוא חשבון אמיתי, כדי שאפשר יהיה להמשיך גם ממחשב אחר. המחשב שלך מספיק ל-alpha עם חברים. פרק P5.</li>
+<li><b>ממשק ברמת Elden Ring ו-Hogwarts Legacy</b> <span class="tag ok">בסבב הזה</span>: פסי חיים, סטמינה, מאנה ו-XP חדשים, גלגלי יכולות של 4, ומסגרת לחיה של הצייד. פרק P6.</li>
+<li><b>מסך בחירת דמות</b> <span class="tag ok">בסבב הזה</span>: הדמות שבחרת מוארת ובולטת, והשתיים האחרות בצל. פרק P6.</li>
+<li><b>יער, צמחייה ובתים</b> <span class="tag mid">בסבב הזה, אם זה לא עבודה ענקית</span>: אחרי שתבחר סגנון בפרק P1, השדרוג הגדול נעשה בסגנון החדש. בסבב הזה רק מה שמשתלם בכל מקרה. פרק P7.</li>
+</ol>
+</div>
+<p class="small">תיקון קטן לדברים שאמרת: WoW יצא ב-23.11.2004, כלומר לפני 22 שנה. Oblivion יצא במרץ 2006 (לפני כמעט 21 שנה, צדקת). הסדר נכון: Morrowind ‏(2002), ‏Oblivion ‏(2006), ‏Skyrim ‏(2011).</p>
+</section>
+
+<section id="p1">
+<h2><span class="n">P1</span>סגנון בגובה של WoW Classic</h2>
+<p class="lead">למה WoW עדיין יפה אחרי 22 שנה, למרות טכנולוגיה ישנה: לא בגלל פירוט, אלא בגלל <b>סגנון אחד</b> שעובר על כל העולם, על כל הדמויות ועל כל הממשק.</p>
+<figure><img loading="lazy" decoding="async" src="img/mock/11_style.jpg" alt="style board"><figcaption><span class="badge b-mock">מוקאפ</span><b>לוח סגנון:</b> ארבעה אזורים שונים לגמרי (כפר אנושי, שער גמדי בשלג, יער אלפים, ביצה רדופה) עם אותה שפה ציורית, אותה פלטה ואותם חפצים.</figcaption></figure>
+<div class="grid2">
+<div class="card">
+<h4>מה עושה את WoW למה שהוא</h4>
+<ul>
+<li><b>טקסטורות מצוירות ביד</b>: האור, הצל והבלאי מצוירים בתוך הטקסטורה. לכן הם נראים טוב גם ברזולוציה נמוכה ובתאורה פשוטה.</li>
+<li><b>צלליות עבות ומוגזמות</b>: כתפיים גדולות, ידיים גדולות, גגות עקומים ועצים עם גזע עבה. אפשר לזהות כל דבר ממרחק.</li>
+<li><b>פלטה לכל אזור</b>: Elwynn בירוק־זהב, Duskwood בכחול־סגול, Dun Morogh בלבן־תכלת. גבולות האזורים ברורים, ועדיין זה אותו עולם.</li>
+<li><b>כל אזור מספר מי גר בו</b>: האדריכלות של בני האדם, של הגמדים ושל האלפים שונה, אבל נבנית באותה "יד".</li>
+</ul>
+</div>
+<div class="card">
+<h4>למה זה מתאים לנו במיוחד בדפדפן</h4>
+<ul>
+<li><b>הורדה קטנה</b>: טקסטורה מצוירת של 512–1024 נראית מעולה, ובסגנון ריאליסטי צריך 2K–4K. זה הבדל של פי 4–16 בהורדה ובזיכרון.</li>
+<li><b>FPS</b>: אפשר לוותר על חלק מהצללים, ה-SSR וה-normal maps הכבדים, בלי שהעין תרגיש.</li>
+<li><b>אנחנו בונים לבד</b>: כבר בנינו בתים, עצים ויערות ב-Blender. בסגנון ציורי, AI מייצר טקסטורות שמתחברות זו לזו הרבה יותר בקלות מאשר בסגנון ריאליסטי, שבו כל חיבור לא מדויק מורגש מיד.</li>
+<li><b>מזדקן טוב</b>: ריאליזם של 2026 ייראה ישן ב-2030. סגנון לא ייראה ישן.</li>
+</ul>
+</div>
+</div>
+<h3>שלוש אפשרויות (תבחר אחת)</h3>
+<div class="tw"><table>
+<tr><th>אפשרות</th><th>איך זה נראה</th><th>מה זה דורש מאיתנו</th><th>סיכון</th></tr>
+<tr><td><b>A. WoW Classic מלא</b></td><td>מצויר ביד, פרופורציות מוגזמות, צבעים עזים</td><td>החלפה של כל הגיבורים והאויבים (היום הם ריאליסטיים מחבילות), ושל כל העולם</td><td><span class="tag no">גבוה</span> ‏4–6 שבועות רק כדי להגיע לאותה נקודה שאנחנו בה היום</td></tr>
+<tr><td><b>B. "Warcraft פוגש את Witcher"</b> <span class="tag ok">ההמלצה שלי</span></td><td>טקסטורות מצוירות ופלטה לכל אזור כמו ב-WoW, אבל פרופורציות כמעט אמיתיות. בערך כמו Warcraft III Reforged או Albion, בכיוון יותר חם</td><td>שכבת סגנון אחת (shader ‏+ צביעה מחדש של טקסטורות) לנכסים שיש לנו, ובניית כל נכס חדש בסגנון הזה. הגיבורים נשארים, ומקבלים צביעה מחדש</td><td><span class="tag mid">בינוני</span> ‏1–2 שבועות לשכבת הסגנון, ואחר כך אזור אחרי אזור</td></tr>
+<tr><td><b>C. להשאיר ריאליסטי־ציורי</b> (מה שכתוב ב-v1)</td><td>כמו היום, רק יותר מלוטש</td><td>הכי מעט עבודה עכשיו</td><td><span class="tag mid">בינוני</span> קשה לשמור על אחידות כשהנכסים מגיעים מחבילות שונות, וזה מה שמפריע לך היום ביער ובבתים</td></tr>
+</table></div>
+<div class="card">
+<h4>איך מייצרים את זה בפועל (אפשרות B)</h4>
+<div class="flow"><span>Style Bible: פלטה, צלליות ו-20 חפצי ייחוס</span><i>←</i><span>מוקאפ לכל אזור (GPT Image)</span><i>←</i><span>Blender: מודל פרוצדורלי ‏low-poly</span><i>←</i><span>טקסטורה מצוירת (AI + תיקון ידני) עם AO אפוי</span><i>←</i><span>glTF + KTX2</span><i>←</i><span>בדיקה מול ה-Style Bible</span></div>
+<ul>
+<li><b>Shader עולם אחד</b>: אור רך עם gradient ramp, ‏rim light עדין, ערפל צבעוני לכל אזור. כל נכס, גם נכס מחבילה, עובר דרכו, ולכן נראה שייך.</li>
+<li><b>מה כבר יש לנו לשימוש חוזר</b>: הבתים והיערות מ-Open World ‏(Kingsmill ו-Redwood), סגנון ה-Erebor מ-Dwarven Kingdom, הטירות מ-Medieval Buildings, ופסלי Tripo. אלה מקורות צורה. אנחנו מייצאים צורה ובונים טקסטורה מחדש בסגנון שלנו.</li>
+<li><b>אזורים בסגנון WoW</b>: אזור פתיחה לכל עם (בני אדם: Brackenwatch החם. גמדים: שער הרים בשלג. אלפים: יער ירח), ואחר כך אזורי ביניים ודנג'נים. ב-WoW Classic היו בערך 40 אזורים. יעד סביר אצלנו לשנה הראשונה הוא 8–10 אזורים ו-5–6 דנג'נים.</li>
+</ul>
+</div>
+</section>
+
+<section id="p2">
+<h2><span class="n">P2</span>דנג'נים וערים כ-Instance</h2>
+<p class="lead">שאלת אם זה עובד בדפדפן ואם זה באמת עוזר. כן, ובדפדפן זה עוזר יותר מאשר במשחק מותקן.</p>
+<figure><img loading="lazy" decoding="async" src="img/mock/16_instance.jpg" alt="instance"><figcaption><span class="badge b-mock">מוקאפ</span><b>כניסה ל-Instance:</b> הקבוצה עומדת מול השער של Sunken Crypts, מקבלת עותק פרטי, והחבילה של הדנג'ן יורדת רק עכשיו.</figcaption></figure>
+<div class="grid2">
+<div class="card">
+<h4>מה זה Instance</h4>
+<p>עותק פרטי של אזור שנוצר בשרת בשביל קבוצה אחת. בפנים נמצאים רק חברי הקבוצה. כשכולם יוצאים, העותק נמחק. אם שתי קבוצות נכנסות, יש שני עותקים נפרדים. ככה זה ב-WoW מ-2004.</p>
+<p><b>אצלנו בשרת</b>: כל אזור הוא כבר היום אובייקט <span class="ltr">Zone</span> בקוד. ‏Instance הוא פשוט עוד <span class="ltr">Zone</span> קטן לכל קבוצה, עם אויבים, לוט ובוס משלו, שנמחק כשהוא מתרוקן. זה מתאים למבנה הקיים, ולא דורש לשכתב את השרת.</p>
+</div>
+<div class="card">
+<h4>משחק מותקן מול משחק בדפדפן</h4>
+<ul>
+<li><b>משחק מותקן</b>: כל הקבצים כבר על הדיסק (50–150GB). מעבר לדנג'ן הוא רק טעינה מהדיסק.</li>
+<li><b>משחק בדפדפן</b>: כל קובץ יורד מהאינטרנט, ולטאב יש תקרת זיכרון (בערך 2–4GB במחשב, ‏500–700MB באייפון). אי אפשר להחזיק את כל העולם בבת אחת.</li>
+<li><b>לכן Instance עוזר כאן פי שניים</b>: הדנג'ן (15–25MB) יורד רק כשנכנסים אליו. בזמן שהוא פתוח, העולם בחוץ משתחרר מהזיכרון. ה-FPS בדנג'ן לא תלוי ביער.</li>
+</ul>
+</div>
+</div>
+<div class="tw"><table>
+<tr><th>מה מרוויחים</th><th>איפה</th><th>כמה (הערכה)</th></tr>
+<tr><td>השרת לא מחשב את הדנג'ן אם אין בו אף אחד, ובדנג'ן מלא הוא מחשב רק 5 שחקנים ואת האויבים שלהם</td><td>CPU של השרת</td><td>העולם הפתוח קל יותר ב-20–40% כשחלק מהשחקנים בדנג'נים</td></tr>
+<tr><td>תעבורה רק בין חברי הקבוצה</td><td>רשת</td><td>5 שחקנים במקום עשרות סביבך</td></tr>
+<tr><td>הורדה לפי דרישה, ושחרור העולם בחוץ</td><td>הדפדפן</td><td>ההורדה הראשונה נשארת ~21MB, וכל דנג'ן מוסיף 15–25MB רק למי שנכנס</td></tr>
+<tr><td>אין גניבת הריגות, והקרבות מכוילים לקבוצה</td><td>משחקיות</td><td>אפשר לבנות בוסים עם מכניקות של קבוצה</td></tr>
+</table></div>
+<div class="card">
+<h4>מה נבנה כ-Instance</h4>
+<ul>
+<li><b>דנג'נים לקבוצות של עד 5</b>: ‏Sunken Crypts ראשון <span class="tag ok">בסבב הזה</span>. אחריו Barrow Downs, ‏Thornkeep Dungeons ומכרות הגמדים.</li>
+<li><b>ריידים</b> של 10, ואחר כך 20 ו-40, כמו ב-WoW. רק אחרי שיש מספיק שחקנים (שלב 3 במפת הדרכים).</li>
+<li><b>ערים נסתרות</b> כמו העיר הגמדית בתוך ההר מפרויקט Dwarven Kingdom: לא Instance פרטי, אלא <b>אזור נפרד משותף</b> (כמו Ironforge), שנכנסים אליו דרך שער ונטען בנפרד. בפנים כולם יחד, אבל העולם בחוץ לא נטען.</li>
+<li><b>Instances לסיפור</b>: רגעים של Witcher 3 (חלום, זיכרון או מבצר ששורף), שבהם שחקן לבד או הקבוצה שלו רואים גרסה אחרת של מקום.</li>
+</ul>
+</div>
+</section>
+
+<section id="p3">
+<h2><span class="n">P3</span>גילדות בסגנון Morrowind ו-Oblivion, עם עומק של Witcher 3</h2>
+<p class="lead">צדקת שזה מכרה זהב של תוכן. ב-Oblivion, הקווים של Dark Brotherhood ו-Thieves Guild נחשבים עד היום לחלק הכי טוב במשחק. אצלנו זה יכול להוסיף עשרות ומאות שעות, ותמיד אפשר להוסיף עוד פרק.</p>
+<figure><img loading="lazy" decoding="async" src="img/mock/14_guild.jpg" alt="guild hall"><figcaption><span class="badge b-mock">מוקאפ</span><b>אולם גילדת הקוסמים:</b> ראש הגילדה נותן קוויסט, ומימין חלון הגילדה עם סולם הדרגות, קווי הסיפור והמוניטין.</figcaption></figure>
+<div class="tw"><table>
+<tr><th>גילדה</th><th>שם בעולם (הצעה)</th><th>מה עושים</th><th>קו הסיפור (רעיון)</th></tr>
+<tr><td>לוחמים</td><td>The Iron Oath</td><td>חוזים על מפלצות, שמירה על שיירות</td><td>הגילדה נקנתה בשקט על ידי בית סוחרים שרוצה צבא פרטי</td></tr>
+<tr><td>קוסמים</td><td>Circle of the Ember</td><td>מחקר, שרידים, לחשים נדירים</td><td>האפר האפור (The Ash Blight) יצא מניסוי של המעגל לפני 100 שנה</td></tr>
+<tr><td>גנבים</td><td>The Lantern-Cutters</td><td>פריצות, כיסוס, הברחה</td><td>שוד של הבנק בעיר, והתברר שמישהו מבפנים מפליל אותך</td></tr>
+<tr><td>מתנקשים</td><td>The Quiet Bell</td><td>חוזי חיסול, הסוואה</td><td>יש בוגד בתוך הגילדה, ורק אתה מקבל את החוזים הנכונים</td></tr>
+<tr><td>ציידים</td><td>Greenwardens Lodge</td><td>מעקב, חיות נדירות, אילוף</td><td>החיות ביער משתגעות, ומישהו מרעיל את המעיינות</td></tr>
+<tr><td>סוחרים ובנקאים</td><td>The Gilded Ledger</td><td>מסחר, הלוואות, שיירות, בנק</td><td>מלחמת מחירים מול גילדה יריבה. מתחבר לכלכלה ולמסחר בין שחקנים (פרק 8)</td></tr>
+<tr><td>מסדר האור</td><td>Order of the Dawn Lantern</td><td>הגנה על הכפרים מפני המתים</td><td>המסדר מחביא את האמת על הקריפטות</td></tr>
+</table></div>
+<div class="grid2">
+<div class="card">
+<h4>איך גילדה בנויה אצלנו</h4>
+<ul>
+<li><b>10 דרגות</b> (למשל אצל הקוסמים: Initiate עד Archmage). כל דרגה נפתחת אחרי 2–4 קוויסטים.</li>
+<li><b>קו סיפור ראשי של 25–40 קוויסטים</b> בעומק של Witcher 3: דיאלוגים עם בחירות, טוויסטים ותוצאות שמשנות את העולם (מי מנהיג את הגילדה בסוף, איזו גילדה נסגרת).</li>
+<li><b>חוזים חוזרים</b> בין פרקי הסיפור, כדי שיהיה מה לעשות כל יום.</li>
+<li><b>אולם גילדה</b> לכל גילדה, כאזור משותף נפרד (פרק P2): מאמן, סוחר, מאסטר ותיבה.</li>
+<li><b>יריבויות</b>: גנבים מול סוחרים, מתנקשים מול מסדר האור. חלק מהבחירות סוגרות דלתות בגילדה אחרת, וזו סיבה לשחק עוד דמות.</li>
+</ul>
+</div>
+<div class="card">
+<h4>מה מקבלים מדרגה (בלי למכור כוח)</h4>
+<ul>
+<li>תואר וטבארד או גלימה של הגילדה, קוסמטיקה שמראה שעשית משהו.</li>
+<li>לחשים, טכניקות או מתכונים ייחודיים (למשל, גנבים פותחים מנעולים, ציידים מאלפים חיה נדירה).</li>
+<li>מאונט או חיית מחמד של הגילדה בדרגה הגבוהה.</li>
+<li>הנחות אצל סוחרי הגילדה, וגישה לחוזים קשים יותר.</li>
+</ul>
+<h4>גילדות של שחקנים, כמו ב-WoW</h4>
+<p>זה משהו נפרד: קבוצה חברתית שהשחקנים מקימים, עם שם, טבארד, צ'אט, בנק משותף, ובהמשך ריידים של הגילדה. את זה נבנה מוקדם, כי זה מה שמחזיק אנשים במשחק.</p>
+</div>
+</div>
+<div class="card">
+<h4>סדר עבודה</h4>
+<div class="flow"><span>1. גילדות שחקנים (צ'אט, טבארד, בנק)</span><i>←</i><span>2. Iron Oath + Circle of the Ember (מתאימות לאביר ולקוסם)</span><i>←</i><span>3. Greenwardens (לצייד)</span><i>←</i><span>4. גנבים ומתנקשים (עם Rogue)</span><i>←</i><span>5. סוחרים + מסדר האור</span></div>
+<p class="small">הקצב: AI כותב טיוטה של פרק (8–10 קוויסטים עם דיאלוגים), אתה מאשר את הכיוון, ואנחנו בונים. פרק גילדה אחד בערך כל שבועיים.</p>
+</div>
+</section>
+
+<section id="p4">
+<h2><span class="n">P4</span>מקצועות עם מיני־גיימס בסגנון Kingdom Come 2</h2>
+<p class="lead">ב-Kingdom Come: Deliverance II הנפחות היא לא כפתור "צור", אלא תהליך שמרגישים בידיים. זה מה שהופך מקצוע לחיים שלמים בתוך העולם. זה מתחבר ישר לסקילים מפרק 7: אותם סקילים, רק עם מיני־גיים במקום פס התקדמות.</p>
+<figure><img loading="lazy" decoding="async" src="img/mock/15_smith.jpg" alt="blacksmith"><figcaption><span class="badge b-mock">מוקאפ</span><b>מיני־גיים של נפחות:</b> חימום, הכאה בתזמון, חישול במים, השחזה והרכבה. מד האיכות מימין קובע אם יצא Crude, ‏Fine או Masterwork. (המוקאפ יצא ריאליסטי. מה שחשוב כאן הוא המכניקה, לא הסגנון.)</figcaption></figure>
+<div class="tw"><table>
+<tr><th>מקצוע</th><th>המיני־גיים</th><th>מה מייצרים</th></tr>
+<tr><td><b>Blacksmith</b> (ראשון)</td><td>חימום עד אזור הצבע הנכון, הכאה בתזמון על הסדן (כל מכה מעצבת), חישול במים בזמן הנכון, השחזה על אבן</td><td>חרבות, גרזנים, מגנים ושריון. גם לשחקנים אחרים, למכירה</td></tr>
+<tr><td><b>Enchanter</b></td><td>ציור רונה במשיכה אחת לפי תבנית זוהרת. ככל שהקו מדויק יותר, התכונה חזקה יותר</td><td>תכונות לנשק, לשריון ולמטות של קוסמים</td></tr>
+<tr><td><b>Jeweler</b></td><td>חיתוך אבן בזווית הנכונה (פאזל של אור ושבירה), ושיבוץ בטבעת או בשרשרת</td><td>טבעות, שרשראות וקמעות</td></tr>
+<tr><td><b>Alchemist</b></td><td>כמו ב-KCD: כתישה, בישול לפי שעון חול, הוספה לפי סדר, וזיקוק</td><td>שיקויים ושמנים לנשק</td></tr>
+<tr><td>Cooking</td><td>פשוט (תזמון על האש). אתה צודק שבישול ב-MMO פחות מעניין, אז נשאיר אותו קצר</td><td>אוכל לריפוי ולבאפים</td></tr>
+</table></div>
+<div class="card">
+<ul>
+<li><b>איכות לפי מיומנות</b>: אותם חומרים יכולים לצאת Crude או Masterwork. כך נפח טוב בונה לעצמו שם בשוק.</li>
+<li><b>חתימה</b>: על פריט Masterwork מופיע השם של מי שיצר אותו. שחקנים מחפשים נפחים מסוימים.</li>
+<li><b>נגיש</b>: אפשרות "Quick craft" ברמה נמוכה יותר, למי שלא רוצה מיני־גיים בכל פעם.</li>
+<li><b>מתי</b>: לא בסבב הזה. Blacksmith יגיע אחרי גילדות השחקנים והפרק הראשון של הגילדות, בשלב 2 במפת הדרכים.</li>
+</ul>
+</div>
+</section>
+
+<section id="p5">
+<h2><span class="n">P5</span>שמירת התקדמות: אתה, חבר במיאמי, ועוד חבר</h2>
+<div class="grid2">
+<div class="card">
+<h4>מה יש היום (R08, כבר בנוי)</h4>
+<ul>
+<li>השרת שומר כל דמות בקובץ כל 30 שניות וגם כשהוא נסגר: רמה, XP, מטבעות, תיק, ציוד, קוויסטים, יומן, טאלנטים, קבוצה, מיקום וחיה. אחרי ריסטארט הכול חוזר.</li>
+<li>כל דפדפן מקבל "מפתח דמות" (token) ששמור אצלו. כשחבר במיאמי נכנס, הוא מקבל דמות משלו, וההתקדמות שלו נשמרת בשרת אצלך.</li>
+<li>כשטוענים מחדש את הדף, או שהאינטרנט נופל, חוזרים לאותה דמות בלי לבחור מחדש.</li>
+</ul>
+</div>
+<div class="card red">
+<h4>מה עוד חסר</h4>
+<ul>
+<li><b>אין חשבון</b>: הדמות קשורה לדפדפן. ממחשב אחר, או אחרי ניקוי נתוני הדפדפן, היא לא נגישה, והמפתח פג אחרי 7 ימים.</li>
+<li><b>הפתרון, בסבב הבא</b>: חשבון עם שם משתמש וסיסמה (ובהמשך כניסה עם Google או Discord), כמה דמויות לחשבון, ומסד נתונים SQLite במקום קובץ JSON. גיבוי לילי אוטומטי.</li>
+</ul>
+</div>
+</div>
+<h3>האם המחשב שלך מספיק כשרת?</h3>
+<div class="tw"><table>
+<tr><th>שלב</th><th>איפה השרת</th><th>כמה שחקנים בו־זמנית</th><th>עלות</th><th>מתי עוברים</th></tr>
+<tr><td><b>עכשיו: alpha עם חברים</b></td><td>המחשב שלך (i3-12100, ‏4 ליבות, 32GB) דרך Tailscale Funnel</td><td>20–50 (הערכה, לפי בדיקת העומס בפרק 12)</td><td><b>$0</b></td><td>כשרוצים לפתוח לזרים, או צריכים שהמשחק יעבוד גם כשהמחשב כבוי או עסוק ב-Unreal</td></tr>
+<tr><td>alpha פתוח</td><td>VPS ב-$10–40 (OVH או Hetzner CPX32)</td><td>100–250</td><td>$10–40</td><td>כשאזור אחד מגיע ל-50ms ל-tick</td></tr>
+<tr><td>אחרי פתיחה</td><td>Hetzner AX41 או AX42 עם פיצול לאזורים</td><td>800–2,500</td><td>$60–110</td><td>פרק 12</td></tr>
+</table></div>
+<div class="card">
+<h4>החסרונות של המחשב שלך כשרת (כדי שתחליט בעיניים פקוחות)</h4>
+<ul>
+<li>כשהמחשב כבוי, נרדם או עושה ריסטארט ל-Windows Update, המשחק לא זמין.</li>
+<li>Unreal שתופס את כל הזיכרון יכול להאט את השרת. כבר ראינו את זה ב-Open World.</li>
+<li>התעבורה עוברת דרך הממסר של Tailscale, ולכן לחבר במיאמי יהיה ping גבוה יותר (בערך 150–250ms). זה סביר למשחק כזה, אבל לא מושלם.</li>
+<li><b>ההמלצה</b>: להישאר על המחשב שלך כל עוד זה רק חברים. לעבור ל-VPS של $10–40 ביום שמזמינים אנשים מבחוץ, ולא קודם. המעבר עצמו הוא שעה של עבודה, כי השרת הוא תוכנית Python אחת עם תיקיית data.</li>
+</ul>
+</div>
+</section>
+
+<section id="p6">
+<h2><span class="n">P6</span>ממשק חדש ומסך בחירה <span class="tag ok">בסבב הזה</span></h2>
+<figure><img loading="lazy" decoding="async" src="img/mock/12_hud.jpg" alt="hud"><figcaption><span class="badge b-mock">מוקאפ</span><b>HUD חדש:</b> מסגרות מתכת כהה עם חיים, סטמינה ומאנה, ומתחת מסגרת לדוב של הצייד. למטה פס XP רחב עם הרמה משני הצדדים. מימין למטה גלגל יכולות בסגנון Hogwarts Legacy, ומאחוריו הגלגלים הבאים.</figcaption></figure>
+<div class="grid2">
+<div class="card">
+<h4>גלגלי יכולות</h4>
+<ul>
+<li>גלגל אחד = 4 יכולות במבנה יהלום, כמו ב-Hogwarts Legacy, עם שעון קירור ודרגה על כל יכולת.</li>
+<li>כמה גלגלים: מקש (או גלגלת העכבר) מעבר לגלגל הבא, עוד 4 ועוד 4. למשל: לחשים, חרב, קשת.</li>
+<li>גוררים יכולות וטאלנטים מחלון היכולות לתוך המשבצות.</li>
+</ul>
+</div>
+<div class="card">
+<h4>פסים וחיה</h4>
+<ul>
+<li>חיים, סטמינה ומאנה במסגרות ברמה של Elden Ring, עם אנימציה כשמאבדים חיים (הפס "נשרף" לאט).</li>
+<li>פס XP גדול עם תג רמה ואחוזים.</li>
+<li>לצייד: מסגרת של החיה (דוב או זאב) מתחת לפסים שלו, עם חיים ופקודות קצרות.</li>
+</ul>
+</div>
+</div>
+<figure><img loading="lazy" decoding="async" src="img/mock/13_select.jpg" alt="select"><figcaption><span class="badge b-mock">מוקאפ</span><b>מסך בחירה:</b> הדמות שנבחרה מקבלת אור זהב ותאורת ריםלייט וצועדת קדימה. השתיים האחרות נשארות בצל קר. למטה כרטיס המחלקה.</figcaption></figure>
+</section>
+
+<section id="p7">
+<h2><span class="n">P7</span>יער, צמחייה ובתים</h2>
+<div class="card">
+<p>אמרת שהם עוד לא ברמה מספיק טובה בעיניך. אני מסכים, וזה בדיוק מה שנפתר בפרק P1: הבעיה היא לא כמות העצים אלא שאין סגנון אחד. לכן:</p>
+<ul>
+<li><b>בסבב הזה</b>: רק דברים שמשתלמים בכל סגנון שתבחר: פיזור טבעי יותר (קבוצות עצים, קרחות ושבילים), שיחים וצמחייה נמוכה, פרחים בכפר, גזעים שקבורים באדמה, ערפל ואור ביער. ובבתים: גגות עם בלאי, ארובות עם עשן, ופנסים בחלונות.</li>
+<li><b>בסבב הבא, אחרי שתבחר A, ‏B או C</b>: ערכת עצים ובתים חדשה בסגנון הנבחר, שנבנית ב-Blender ונצבעת לפי ה-Style Bible.</li>
+</ul>
+</div>
+</section>
+
+<section id="p8">
+<h2><span class="n">P8</span>מה אני צריך ממך מהפאץ' הזה</h2>
+<div class="card gold">
+<ol>
+<li><b>סגנון</b>: ‏A, ‏B או C (פרק P1). אני ממליץ על B.</li>
+<li><b>גילדות</b>: לאשר את רשימת שבע הגילדות ואת סדר העבודה, או להחליף או להוסיף.</li>
+<li><b>שרת</b>: להישאר על המחשב שלך בינתיים (ההמלצה שלי), או לפתוח כבר עכשיו VPS ב-$10–40.</li>
+<li><b>חשבונות</b>: שם משתמש וסיסמה בסבב הבא, או ישר כניסה עם Discord.</li>
+</ol>
+</div>
+</section>
+<!-- END PATCH v2 -->
+
+
+<!-- 0 -->
+<section id="bottom">
+<h2><span class="n">0</span>השורה התחתונה</h2>
+<p class="lead">עשר שורות למי שאין לו זמן לקרוא את כל השאר.</p>
+<div class="card gold">
+<ol>
+<li><b>הטכנולוגיה מספיקה.</b> בדפדפן של 2026–2027 (WebGPU כבר ב-Chrome, Edge, Safari 26 ו-Firefox) אפשר להגיע לרמה של משחק AAA טוב מ-2016–2018 ב-60 FPS במחשב. כבר היום אנחנו על 59–60 FPS בכפר וביער. לא נגיע לרמה של Unreal עם Lumen ו-Nanite, וזה בסדר: אף משחק דפדפן מצליח לא שם.</li>
+<li><b>הנשק הכי חזק שלנו הוא הלינק.</b> לוחצים ותוך עשר שניות משחקים, בלי הורדה. כל סרטון, פוסט ומשפיען מוביל ללינק הזה.</li>
+<li><b>מודל עסקי:</b> Free to Play עם קוסמטיקה בלבד, Season Pass קוסמטי, ו-Founder Packs לפני ההשקה. אין loot boxes בתשלום ואין למכור כוח. זה גם ההגנה שלנו מהרגולציה בבלגיה, הולנד, קוריאה ויפן.</li>
+<li><b>שרתים:</b> מתחילים ב-<b>$10–40 לחודש</b> ל-alpha. ב-$60–100 יש שרת ייעודי שמחזיק מאות עד אלפי שחקנים בו־זמנית, בתנאי שמפצלים את העולם לאזורים לפי ליבות. המספרים המדויקים, מבדיקת עומס שהרצתי על השרת שלנו, נמצאים בפרק 12.</li>
+<li><b>Steam כן, אבל כחנות שנייה.</b> הבית הוא הדפדפן. ל-Steam נעלה גרסת Electron שמתחברת לאותם שרתים ולאותו חשבון. בתוך Steam כל רכישה עוברת דרך Steam Wallet, ובאתר שלנו דרך Paddle או Xsolla.</li>
+<li><b>שווקים:</b> קודם השוק דובר האנגלית, אחר כך גרמניה ופולין, ואז ברזיל. יפן וקוריאה רק כשיהיה תקציב ללוקליזציה. סין לא.</li>
+<li><b>סיפור:</b> אני ממליץ על "The Ash Blight": רקב אפור עולה מהקריפטות ומכבה את הפנסים של העמק. זה החיבור בין החום לאפלה, ובאותה הזדמנות מוליד שם טוב למשחק (פרק 18).</li>
+<li><b>סקילים:</b> 12 סקילים בשלושה סוגים (איסוף, יצירה ותמיכה), שכולם מזינים כלכלה אחת. כרייה, חטיבת עצים ודיג משתמשים באנימציות שכבר יש לך, וב-NC Village Life אם תקנה אותו היום במבצע.</li>
+<li><b>The Dungeons ו-Castle Mega Pack:</b> הרישיון הסטנדרטי של Fab מאפשר שימוש מחוץ ל-Unreal, וצריך רק לוודא בדף של כל מוצר שהוא לא מסומן "UE-Only". צריך להקטין אותם בערך פי 10–30 בגאומטריה ובטקסטורות, ואז הם עובדים. הדנג'ן יהיה אזור סגור מאחורי דלת או באר, ונטען רק כשנכנסים אליו. ה-Castle Pack כבר הורד למחשב (פרק 14).</li>
+<li><b>שיווק:</b> 1–2 סרטונים קצרים ביום מתוך המשחק האמיתי, Discord כשער ל-alpha, ומשפיענים שמקבלים 30% דרך קוד יוצר במקום תשלום מראש. דמויות AI רק כדמויות מתוך העולם ועם סימון גלוי, אף פעם לא כ"גיימר אמיתי".</li>
+</ol>
+</div>
+<div class="grid4">
+<div class="stat"><div class="v">60 FPS</div><div class="l">כפר ויער היום, High, ‏2560×1440, RTX 3080</div></div>
+<div class="stat"><div class="v">~21 MB</div><div class="l">הורדה ראשונה עד שמשחקים (gzip), R08</div></div>
+<div class="stat"><div class="v">$10–40</div><div class="l">לחודש ל-alpha. ‏$60–100 לשרת ייעודי</div></div>
+<div class="stat"><div class="v">12 חודשים</div><div class="l">עד השקה בדפדפן + Steam Early Access</div></div>
+</div>
+</section>
+
+<!-- 1 -->
+<section id="now">
+<h2><span class="n">1</span>איפה אנחנו היום (R08, 30.11)</h2>
+<p class="lead">כל התמונות כאן הן צילומים אמיתיים מהמשחק שרץ בדפדפן, לא מוקאפים.</p>
+<div class="grid2">
+<figure><img loading="lazy" decoding="async" src="img/real/campfire.jpg"><figcaption><span class="badge b-real">אמיתי</span><b>מסך הכניסה:</b> שלושת הגיבורים סביב המדורה, בוחרים אחד ונכנסים לעולם.</figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="img/real/party_quest.jpg"><figcaption><span class="badge b-real">אמיתי</span><b>מולטיפלייר דרך הלינק הציבורי:</b> אביר וקוסם בקבוצה אחת עם קוויסט משותף. בבדיקה האחרונה עברו 7 מתוך 7.</figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="img/real/fight.jpg"><figcaption><span class="badge b-real">אמיתי</span><b>קרב ולוט:</b> מטבעות וציוד נופלים עם קרן אור. יש אקשן בר בצורת יהלום, חיים וסטמינה משמאל למעלה, ומינימפ ומעקב קוויסטים מימין.</figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="img/real/village_above.jpg"><figcaption><span class="badge b-real">אמיתי</span><b>הכפר מלמעלה:</b> רחוב ראשי, כיכר, שוק, פונדק ונהר עם גשרים.</figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="img/real/inn_hall.jpg"><figcaption><span class="badge b-real">אמיתי</span><b>פנים הפונדק:</b> E ליד הדלת ונכנסים. בפנים בר, שולחנות, אח ומדפים.</figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="img/real/elderwood.jpg"><figcaption><span class="badge b-real">אמיתי</span><b>Elderwood:</b> בקתת הנזיר מ-The Hermit's Axe, עם קרני אור ביער.</figcaption></figure>
+</div>
+<div class="card">
+<h4>מה עובד היום, ומה עוד לא</h4>
+<div class="tw"><table>
+<tr><th>תחום</th><th>קיים</th><th>חסר (בתוכנית למטה)</th></tr>
+<tr><td>מחלקות</td><td>אביר, קוסם, צייד גמד עם זאב. יכולות, טאלנטים ודרגות יכולת</td><td>Rogue, Cleric/Druid. עצי טאלנטים עמוקים</td></tr>
+<tr><td>קוויסטים</td><td>The Hermit's Axe, The Miller's Missing Daughter, Thing in the Barrow וקוויסטים קצרים. דיאלוג קולנועי ויומן</td><td>מערכת השלכות לטווח ארוך, סיפור ראשי, שרשראות פלגים</td></tr>
+<tr><td>עולם</td><td>כפר, יער, פנים בתים, אזורים עם שם ו-XP על גילוי</td><td>אזורים 2–6, דנג'ן אמיתי, טירה, ים</td></tr>
+<tr><td>כלכלה</td><td>מטבעות, לוט ב-5 דרגות נדירות, תיק, סוחרים</td><td>סקילים, קרפטינג, Trading Post, מסחר בין שחקנים</td></tr>
+<tr><td>רשת</td><td>שרת Python אחד, קבוצה עד 5, XP משותף, חזרה אחרי ניתוק, לינק ציבורי</td><td>חשבונות אמיתיים, מסד נתונים, CDN, פיצול לאזורים</td></tr>
+</table></div>
+</div>
+</section>
+
+<!-- 2 -->
+<section id="style">
+<h2><span class="n">2</span>סגנון: חם אבל גריטי</h2>
+<p class="lead">ביקשת עולם עם תחושה טובה וחמה, ועדיין קשוח. זה לא Ashborn, שהוא אפל מקצה לקצה בסגנון Diablo.</p>
+<div class="quote">"Warm hearth, cold dark": כל אזור בטוח הוא אח בוערת, וכל אזור מסוכן הוא המקום שבו האור נגמר.</div>
+<div class="grid2">
+<div class="card">
+<h4>אזורים חמים (בית)</h4>
+<ul>
+<li>אור שעת זהב, עשן מארובות, פנסים בחלונות</li>
+<li>צבעים: דבש, ירוק אזוב, טרקוטה ועץ</li>
+<li>מוזיקה: כינור ונבל. אנשים בשגרה (Village Life)</li>
+<li>דוגמאות: Brackenwatch, ‏Hollowmere, ‏Port Saltmere</li>
+</ul>
+</div>
+<div class="card red">
+<h4>אזורים אפלים (הרפתקה)</h4>
+<ul>
+<li>ערפל קר, נרות, אור כחול ועצמות</li>
+<li>צבעים: אפור אפר, כחול ירחי ואדום דם</li>
+<li>מוזיקה: מקהלה נמוכה ושקט. אויבי עילית</li>
+<li>דוגמאות: Sunken Crypts, ‏Barrow Downs, ‏Ashen Marches</li>
+</ul>
+</div>
+</div>
+<div class="card">
+<h4>כללי עיצוב שאני מציע לנעול</h4>
+<ul>
+<li><b>ריאליסטי־ציורי, לא קריקטורה:</b> פרופורציות אמיתיות כמו ב-Witcher, ותאורה רכה וחמה כמו בציור.</li>
+<li><b>מעבר הדרגתי בין חם לקר:</b> מהכפר ליער, לתל הקבורה ואז לקריפטה. השחקן מרגיש את האור נעלם.</li>
+<li><b>ממשק אחד לכל המשחק:</b> עץ כהה, פליז וזהב, וקלף לסיפור. כבר קיים בבילד.</li>
+<li><b>קריאוּת לפני הכול:</b> אזהרות של בוסים חייבות להיות ברורות גם באיכות Low.</li>
+</ul>
+</div>
+</section>
+
+<!-- 3 -->
+<section id="world">
+<h2><span class="n">3</span>העולם לאורך שנה</h2>
+<p class="lead">העולם נבנה באזורים. כל אזור הוא מקום שלם, עם קוויסטים, סקילים, אויבים ודנג'ן, ונטען רק כשמגיעים אליו.</p>
+<figure><img loading="lazy" decoding="async" src="img/mock/08_worldmap.jpg"><figcaption><span class="badge b-mock">מוקאפ</span><b>The Vale of Brackenwatch:</b> מפת יעד לשנה הראשונה. השמות זמניים.</figcaption></figure>
+<div class="tw"><table>
+<tr><th>#</th><th>אזור</th><th>אווירה</th><th>מה יש בו</th><th>רמות</th><th>מתי</th></tr>
+<tr><td>1</td><td><b>Brackenwatch + Elderwood</b></td><td><span class="tag ok">חם</span></td><td>כפר התחלה, יער, נזיר, טחנה, שודדים, Old Grizzlehide. חטיבת עצים, דיג בנהר, בישול</td><td>1–10</td><td>קיים, משתפר עד פברואר</td></tr>
+<tr><td>2</td><td><b>Sunken Crypts</b> (דנג'ן ראשון)</td><td><span class="tag no">אפל</span></td><td>כניסה מבאר ישנה או ממערה. 3–4 חדרים ובוס. מבוסס על The Dungeons</td><td>8–12</td><td>ינואר–פברואר</td></tr>
+<tr><td>3</td><td><b>Hollowmere</b> (אגם וביצה)</td><td><span class="tag mid">חם→קר</span></td><td>כפר דייגים, פעמונים טבועים (Act 2), עשבי מרפא ו-Alchemy</td><td>10–18</td><td>מרץ</td></tr>
+<tr><td>4</td><td><b>Greyhollow Mines</b></td><td><span class="tag mid">מחתרתי</span></td><td>כרייה, נפחות, גובלינים ועכבישים, מיני־בוס ב-Deep Shaft</td><td>14–22</td><td>אפריל</td></tr>
+<tr><td>5</td><td><b>Thornkeep</b> (עיר טירה)</td><td><span class="tag ok">חם, עירוני</span></td><td>Castle Mega Pack. ה-Trading Post הראשי, גילדות, פלג השומרים וזירה</td><td>15–25</td><td>מאי–יוני</td></tr>
+<tr><td>6</td><td><b>The Barrow Downs</b></td><td><span class="tag no">אפל</span></td><td>תלי קבורה, Barrow Wights, ‏world boss שבועי</td><td>20–28</td><td>יולי</td></tr>
+<tr><td>7</td><td><b>Ashen Marches</b></td><td><span class="tag no">אפל מאוד</span></td><td>מוקד ה-Blight, אזור PvP אופציונלי, דנג'ן ל-5 שחקנים</td><td>25–35</td><td>אוגוסט–ספטמבר (Season 1)</td></tr>
+<tr><td>8</td><td><b>Port Saltmere</b></td><td><span class="tag ok">חם, ימי</span></td><td>עיר נמל, דיג בים, שייט, סחר בין אזורים</td><td>30–40</td><td>נובמבר–דצמבר (השקה)</td></tr>
+<tr><td>9</td><td><b>Frostpeak Highlands</b></td><td><span class="tag info">קר</span></td><td>הרים, Raid ל-10 שחקנים, הרחבה ראשונה</td><td>35–45</td><td>2028</td></tr>
+</table></div>
+<div class="grid2">
+<figure><img loading="lazy" decoding="async" src="img/mock/09_castle.jpg"><figcaption><span class="badge b-mock">מוקאפ</span><b>Thornkeep:</b> עיר הטירה, מה-Castle Mega Pack אחרי הקטנה לדפדפן.</figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="img/mock/04_dungeon.jpg"><figcaption><span class="badge b-mock">מוקאפ</span><b>Sunken Crypts:</b> קבוצה של ארבעה מול Barrow Wight, עם אזהרה אדומה על הקרקע.</figcaption></figure>
+</div>
+<div class="card">
+<h4>איך אזור נבנה (תבנית קבועה)</h4>
+<div class="flow"><span>מסמך אזור (לור, מפה, רמות)</span><i>←</i><span>בלוקאאוט ב-make_world</span><i>←</i><span>אסטים מהחבילות שלך, מוקטנים</span><i>←</i><span>8–15 קוויסטים + חוזה + דנג'ן</span><i>←</i><span>סקילים ומשאבים</span><i>←</i><span>בוטים בודקים</span><i>←</i><span>אתה מאשר</span></div>
+<p class="small">כל אזור הוא קובץ עולם נפרד. השרת מריץ אותו כתהליך נפרד, והלקוח מוריד אותו רק כשמתקרבים. זה מה שמחזיק את ה-FPS ואת זמן הטעינה.</p>
+</div>
+</section>
+
+<!-- 4 -->
+<section id="quests">
+<h2><span class="n">4</span>קוויסטים ודיאלוגים</h2>
+<p class="lead">המטרה היא שגם "תביא לי X" ירגיש כמו הקוויסטים הקטנים של The Witcher 3: יש בו אדם, סוד וטוויסט.</p>
+<div class="grid2">
+<figure><img loading="lazy" decoding="async" src="img/mock/02_dialogue.jpg"><figcaption><span class="badge b-mock">מוקאפ</span><b>דיאלוג קולנועי:</b> פסים שחורים, מצלמה על הדמות, בחירה עיקרית בזהב ובחירות צד בלבן.</figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="img/mock/03_journal.jpg"><figcaption><span class="badge b-mock">מוקאפ</span><b>יומן הקוויסטים:</b> דף קלף שהסיפור בו נכתב לפי השלבים, והפרסים מתחת.</figcaption></figure>
+</div>
+<h3>12 סגנונות קוויסט, עם דוגמה מהעולם שלנו לכל אחד</h3>
+<div class="tw"><table>
+<tr><th>סגנון</th><th>איך זה עובד</th><th>דוגמה אצלנו</th></tr>
+<tr><td><b>1. סיפור כפר עם טוויסט</b></td><td>משימה פשוטה שמגלה סוד</td><td><i>The Baker's Debt</i>: מחזירים חוב לאופה, ומגלים שהקמח מוברח לשודדים</td></tr>
+<tr><td><b>2. חקירה (חושי Witcher)</b></td><td>רמזים זוהרים, עקבות, הסקה ושיחה עם עדים</td><td><i>The Miller's Missing Daughter</i> (קיים)</td></tr>
+<tr><td><b>3. חוזה</b></td><td>לוח מודעות, חקירה, הכנה (שמן, שיקוי), קרב ומיקוח על המחיר</td><td><i>Thing in the Barrow</i> (קיים), ואחריו <i>The Weeping Mill-Wraith</i></td></tr>
+<tr><td><b>4. הבאה עם מיני־בוס ולב</b></td><td>הבאה פשוטה, אבל בדרך מיני־בוס, ובסוף בחירה</td><td><i>The Hermit's Axe</i> (קיים): לשמור או להחזיר</td></tr>
+<tr><td><b>5. דילמה עם השלכה מאוחרת</b></td><td>בחירה שתוצאתה מגיעה רק אחרי שני אזורים</td><td><i>The Poacher's Children</i>: חסת על הצייד הבלתי חוקי? הוא יחכה לך ב-Barrow Downs, כמדריך או כבוגד</td></tr>
+<tr><td><b>6. סיפור ראשי במערכות</b></td><td>שרשרת לאורך כל האזורים, עם סצנות</td><td><i>The Ash Blight</i>, Acts I–IV (פרק 5)</td></tr>
+<tr><td><b>7. קוויסט דנג'ן לקבוצה</b></td><td>סיפור שנגמר בבוס, וכל הקבוצה מתקדמת יחד</td><td><i>Bells Beneath the Lake</i> ב-Sunken Crypts</td></tr>
+<tr><td><b>8. שרשראות פלגים</b></td><td>מוניטין שפותח מתכונים, מאונטים ותארים</td><td>Hunters' Lodge, ‏Miners' Guild, ‏Thornkeep Watch, ‏Elderwood Hermits</td></tr>
+<tr><td><b>9. קוויסטים של סקילים</b></td><td>בסגנון RuneScape: פותחים מתכון, אזור או כלי</td><td><i>The Lost Lure</i> (דיג), <i>Heart of the Mountain</i> (כרייה)</td></tr>
+<tr><td><b>10. אירועי עולם</b></td><td>כל מי שבאזור משתתף, עם תזמון קבוע</td><td>פשיטת שודדים על הכפר, הדוב משתולל, Harvest Lantern Festival</td></tr>
+<tr><td><b>11. חיפושי אוצר וחידות</b></td><td>מגילות רמז שנופלות מאויבים, כמו Clue Scrolls</td><td><i>Torn Maps of Old Thorn</i></td></tr>
+<tr><td><b>12. משחקי טברנה</b></td><td>מיני־משחק בפונדק (כמו Gwent), עם הימור על זהב</td><td><b>Knucklebones</b>: קוביות בפונדק. גם מקום לבזבז זהב</td></tr>
+</table></div>
+<div class="card">
+<h4>איך הדיאלוגים יהיו יפים באמת</h4>
+<ul>
+<li><b>כל דמות עם קול:</b> לכל NPC יש דף דמות (מה הוא רוצה, ממה הוא מפחד, איך הוא מדבר). ה-AI כותב, ואנחנו עורכים.</li>
+<li><b>בחירות עם משמעות:</b> 3–4 אפשרויות. לפחות אחת משנה את המצב ([Intimidate], [Persuade], או לפי מחלקה: הקוסם רואה כישוף, הגמד מזהה עקבות).</li>
+<li><b>השלכות שרואים:</b> דגלים פר־שחקן (phasing). מי שהציל את בת הטוחן רואה אותה בשוק. מי שלא, רואה טחנה סגורה.</li>
+<li><b>קבוצה:</b> בדיאלוג משותף כל אחד מצביע, והמנצח קובע. ההשלכה האישית נשמרת לכל אחד בנפרד.</li>
+<li><b>קול:</b> בשלב הראשון כתוביות ונשימות או קריאות קצרות. אחר כך קריינות TTS איכותית לסצנות הראשיות, עם סימון גלוי שזה AI.</li>
+</ul>
+<p class="src">מקורות: <a href="https://www.gamedeveloper.com/marketing/10-key-takeaways-from-the-quest-design-of-cyberpunk-2077-and-the-witcher-3">Sasko, GDC 2023</a> · <a href="https://www.pcgamer.com/uk/how-the-witcher-3s-best-quest-was-made">Bloody Baron, PC Gamer</a></p>
+</div>
+</section>
+
+<!-- 5 -->
+<section id="story">
+<h2><span class="n">5</span>כיווני סיפור לעולם (תבחר אחד)</h2>
+<div class="grid2">
+<div class="card gold"><h4>A. The Ash Blight <span class="tag ok">ההמלצה שלי</span></h4>
+<p>רקב אפור עולה מהקריפטות שמתחת לעמק. איפה שהוא עובר, הפנסים כבים, החיות משתגעות, והמתים זזים. הכפר שומר על "הלהבה הראשונה" באח של הפונדק.</p>
+<p class="small">למה: זה מחבר בין חם לגריטי, ונותן סיבה לכל אזור אפל. מתאים לאירועים עונתיים (הרקב מתפשט ונסוג), ומוביל לשם Lanternfall.</p></div>
+<div class="card"><h4>B. The Drowned Bells</h4>
+<p>מנזר שקע בתוך Hollowmere לפני מאה שנה. בלילות שומעים פעמונים, ואנשים נעלמים. סיפור מסתורין ואימה שקטה.</p>
+<p class="small">מתאים מאוד כ-Act II בתוך A.</p></div>
+<div class="card"><h4>C. Crown of Thorns</h4>
+<p>מלחמת ירושה בטירת Thornkeep. שלושה פלגים, והשחקן בוחר צד. סיפור פוליטי בסגנון Game of Thrones.</p>
+<p class="small">מצוין ל-PvP ולגילדות, פחות לאווירה החמה.</p></div>
+<div class="card"><h4>D. The Hollow King</h4>
+<p>מלך עתיק נקבר ב-Barrow Downs עם הכתר של העמק. מישהו גנב את הכתר, והמלך מתעורר ומחפש אותו.</p>
+<p class="small">פשוט וחזק. מתאים כ-Act III בתוך A.</p></div>
+</div>
+<p>ההצעה: <b>A כסיפור הראשי</b>, עם B ו-D כמערכות בתוכו. כך שלושת הרעיונות החזקים נכנסים לקו סיפור אחד.</p>
+</section>
+
+<!-- 6 -->
+<section id="combat">
+<h2><span class="n">6</span>קרב, אויבים ובוסים</h2>
+<div class="tw"><table>
+<tr><th>דרגה</th><th>גודל קבוצה</th><th>עיצוב</th><th>אצלנו</th></tr>
+<tr><td>Mob רגיל</td><td>לבד</td><td>2–4 יכולות, מת תוך 10–20 שניות, בא בלהקות</td><td>זאבים, שודדים, עכבישים, שלדים</td></tr>
+<tr><td>Elite</td><td>1–3</td><td>פי 3–5 חיים, מתקפת חתימה עם אזהרה, תכונות (affixes)</td><td>קיים: elites מסתובבים + הודעת עולם</td></tr>
+<tr><td>מיני־בוס</td><td>2–5</td><td>זמן הופעה מחדש, מכניקה אחת ללמוד, לוט מובטח</td><td>Old Grizzlehide (קיים), Mill-Wraith, Goblin Foreman</td></tr>
+<tr><td>בוס דנג'ן</td><td>3–5</td><td>2–3 שלבים לפי אחוזי חיים, אזהרות על הקרקע, תפקידים</td><td>The Bell-Warden ב-Sunken Crypts</td></tr>
+<tr><td>World Boss</td><td>10–40 פתוח</td><td>מופיע בזמן קבוע, קרדיט משותף, החיים גדלים עם מספר התוקפים</td><td>The Blighted Stag, ערב שבת</td></tr>
+<tr><td>Raid</td><td>8–10</td><td>מכניקות מתוזמנות, enrage, דרישת ציוד</td><td>Frostpeak, ב-2028</td></tr>
+</table></div>
+<div class="card">
+<h4>מחלקות</h4>
+<ul>
+<li><b>עכשיו:</b> אביר (Gerard), קוסם (אש וקרח), צייד גמד עם חיה.</li>
+<li><b>אביב 2027:</b> Rogue (חרבות כפולות ו-stealth). Cleric או Druid (ריפוי וצורות חיה). כבר יש לך אנימציות מ-Combat MP.</li>
+<li><b>הדוורף כמחלקה שנייה:</b> אותו יוצר שמכר לך את ה-Wizard מוכר גם Dwarf. הוא יכול להיות גם לוחם פטיש.</li>
+<li><b>עקרון:</b> לכל מחלקה 3 עצי טאלנטים קצרים (10 נקודות עד רמה 30), וכל עץ משנה את האופן שבו משחקים ולא רק מספרים.</li>
+<li><b>קנה מידה לקבוצה:</b> כל שחקן נוסף מעלה את חיי הבוס ב-80–100%, ואת הנזק שלו רק ב-10–20%. כל אחד מקבל לוט אישי.</li>
+</ul>
+</div>
+</section>
+
+<!-- 7 -->
+<section id="skills">
+<h2><span class="n">7</span>סקילים בסגנון RuneScape</h2>
+<p class="lead">ב-RuneScape לכל סקיל יש מטרה ארוכה, הוא פותח תוכן, ומוצריו נצרכים במשחק. זו הסיבה שאנשים משחקים בו 20 שנה.</p>
+<figure><img loading="lazy" decoding="async" src="img/mock/05_skills.jpg"><figcaption><span class="badge b-mock">מוקאפ</span><b>חלון סקילים:</b> 12 סקילים ו-Total Level, עם XP שעף מעל הראש.</figcaption></figure>
+<div class="grid3">
+<div class="card"><h4>איסוף (Gathering)</h4><ul><li>Woodcutting: חטיבת עצים</li><li>Mining: פחם, ברזל, אבנים יקרות</li><li>Fishing: נהר, אגם, ים</li><li>Hunting: מלכודות, פרוות</li><li>Herbalism: עשבים</li></ul></div>
+<div class="card"><h4>יצירה (Artisan)</h4><ul><li>Smithing: נשק ושריון</li><li>Cooking: אוכל לריפוי</li><li>Alchemy: שיקויים</li><li>Fletching: קשתות וחצים</li><li>Tailoring: בדים ועור</li><li>Carpentry: רהיטים לבית</li></ul></div>
+<div class="card"><h4>תמיכה</h4><ul><li>Enchanting: תכונות לציוד</li><li>Farming: גינה בבית</li><li>Agility: קיצורי דרך</li><li class="small">ב-2028: Sailing, ‏Thieving</li></ul></div>
+</div>
+<div class="card">
+<h4>איך הכול מתחבר</h4>
+<div class="flow"><span>איסוף</span><i>←</i><span>חומרי גלם</span><i>←</i><span>יצירה</span><i>←</i><span>ציוד, אוכל, שיקויים וחצים</span><i>←</i><span>קרב צורך ושובר אותם</span><i>←</i><span>שוב ביקוש</span></div>
+<ul>
+<li><b>עקומת XP:</b> נוסחת RuneScape (XP כמעט מוכפל כל 7 רמות), עם תקרה ב-60 ולא ב-99, כדי שזה יתאים לשנה הראשונה. אפשר להעלות אותה בהרחבות.</li>
+<li><b>סקילים לפי אזור:</b> כמו ב-Brighter Shores, כל אזור מביא סקיל ראשי. בכפר דיג ובישול, במכרות כרייה ונפחות. כך כל הרחבה מוסיפה סקיל.</li>
+<li><b>אנימציות:</b> לדיג, לחטיבה ולכרייה כבר יש לך קליפים. <b>NC Village Life Animation Pack</b> במבצע ב-Fab עד 1.12, ויש בו מאות קליפים של חיי כפר (נפח, אופה, כביסה, חוטב). זה ייתן חיים גם ל-NPC וגם לסקילים. ראיתי בדף שלו: Standard License, ו-"Allows usage with AI: No". זה אומר שאסור להזין אותו לכלי AI גנרטיביים. לשימוש במשחק עצמו זה תקין.</li>
+<li><b>בלי שעמום:</b> משאבים נגמרים ומתחדשים, יש אירועים אקראיים (עץ זהב, דג נדיר), ולפעמים תוך כדי איסוף קופצת חיה.</li>
+</ul>
+<p class="src">מקורות: <a href="https://oldschool.runescape.wiki/w/Experience">OSRS XP</a> · <a href="https://brightershoreswiki.org/w/Professions">Brighter Shores professions</a></p>
+</div>
+</section>
+
+<!-- 8 -->
+<section id="economy">
+<h2><span class="n">8</span>כלכלה, כסף בעולם וטריידינג</h2>
+<figure><img loading="lazy" decoding="async" src="img/mock/06_market.jpg"><figcaption><span class="badge b-mock">מוקאפ</span><b>The Trading Post:</b> בית מכירות עם ספר הזמנות, גרף מחיר ומס של 2%.</figcaption></figure>
+<div class="grid2">
+<div class="card"><h4>שני מטבעות, מופרדים</h4>
+<ul><li><b>Gold</b> (נבנה במשחק, נסחר בין שחקנים)</li><li><b>Crowns</b> (נקנה בכסף, לקוסמטיקה בלבד, <b>לא נסחר ולא מומר לזהב</b>)</li></ul>
+<p class="small">ההפרדה הזו עוצרת pay-to-win ומקשה על חוות זהב. אם בעתיד נרצה "גשר" (כמו OSRS Bonds או WoW Token), נוסיף אותו בזהירות ורק אם יהיה צורך.</p></div>
+<div class="card"><h4>מאיפה זהב נכנס, ולאן הוא יוצא</h4>
+<ul><li><b>נכנס:</b> לוט מאויבים, פרסי קוויסטים, מכירה לסוחרי NPC</li>
+<li><b>יוצא:</b> מס שוק של 2%, תיקון ציוד, נסיעה מהירה, דמי יצירה, בית ורהיטים, Knucklebones, קוסמטיקה שנקנית בזהב</li>
+<li><b>יעד:</b> מה שיוצא שווה ל-90–100% ממה שנכנס. בודקים כל שבוע.</li></ul></div>
+</div>
+<div class="card">
+<h4>מסחר</h4>
+<div class="tw"><table>
+<tr><th>ערוץ</th><th>איך</th><th>הגנות</th></tr>
+<tr><td>סוחרי NPC</td><td>קונים ומוכרים במחיר קבוע (קיים)</td><td>מחיר קנייה נמוך, כדי שהשוק יישאר בין שחקנים</td></tr>
+<tr><td>Trading Post</td><td>ספר הזמנות מרכזי בכל עיר גדולה (Thornkeep, ‏Saltmere)</td><td>2% מס, מגבלת קנייה לכל 4 שעות, אזהרה על מחיר חריג</td></tr>
+<tr><td>מסחר ישיר</td><td>חלון החלפה בין שני שחקנים</td><td>חשבון חדש לא סוחר עד 10 שעות, רמה 10 וקוויסט אחד</td></tr>
+<tr><td>דוכן שחקן</td><td>שחקן פותח דוכן בשוק של הכפר (מאוחר יותר)</td><td>דמי שכירות, כלומר עוד דרך שזהב יוצא</td></tr>
+</table></div>
+<p><b>נגד בוטים וסחר בכסף אמיתי:</b> השרת מחליט על הכול, יש 2FA, זיהוי מסלולים חוזרים, יומן של כל העברת זהב, ומגבלות לחשבונות צעירים (כמו ב-OSRS).</p>
+<p class="src">מקורות: <a href="https://oldschool.runescape.wiki/w/Grand_Exchange">OSRS Grand Exchange</a> · <a href="https://arxiv.org/pdf/2210.07970.pdf">מחקר על מס ה-GE</a> · <a href="https://warcraft.wiki.gg/wiki/WoW_Token">WoW Token</a></p>
+</div>
+</section>
+
+<!-- 9 -->
+<section id="money">
+<h2><span class="n">9</span>מוניטיזציה: Free to Play שלא מוכר כוח</h2>
+<figure><img loading="lazy" decoding="async" src="img/mock/07_shop.jpg"><figcaption><span class="badge b-mock">מוקאפ</span><b>Wardrobe &amp; Curiosities:</b> חנות קוסמטיקה בלבד, עם Season Pass.</figcaption></figure>
+<div class="grid2">
+<div class="card gold"><h4>מה מוכרים</h4>
+<ul>
+<li><b>Founder Packs</b> לפני ההשקה: $15, ‏$35 ו-$80. גישה מוקדמת, תג, מאונט קוסמטי ושמירת שם.</li>
+<li><b>קוסמטיקה:</b> סטים של שריון, סקינים לנשק, מאונטים, חיות מחמד, אפקטים, תנועות.</li>
+<li><b>Season Pass קוסמטי</b> (~$10 לעונה של 10–12 שבועות), עם מסלול חינמי ומסלול בתשלום.</li>
+<li><b>בית ורהיטים</b> (חלק בזהב, חלק ב-Crowns).</li>
+<li><b>שירותים:</b> שינוי שם, מקום לעוד דמויות, אחסון קוסמטי.</li>
+<li><b>אופציה בשלב 2: מנוי</b> ב-$4.99–7.99 לחודש. נותן נוחות (בנק גדול יותר, תור עדיפות), לא כוח.</li>
+</ul></div>
+<div class="card red"><h4>מה לא מוכרים, אף פעם</h4>
+<ul>
+<li>loot boxes או gacha בתשלום. אסורים בפועל בבלגיה, מחייבים פרסום הסתברויות בקוריאה, ו-kompu gacha אסור ביפן.</li>
+<li>ציוד, נזק או XP בכסף.</li>
+<li>זהב בכסף.</li>
+<li>פרסומות כפויות. ב-Steam זה גם אסור מ-2025.</li>
+</ul>
+<p class="small">בגרסה החינמית לפורטלים (CrazyGames/Poki) אפשר פרסומת מתגמלת אופציונלית. רק שם.</p></div>
+</div>
+<h3>תרחישי הכנסה <span class="est">(הערכה, לא מחקר)</span></h3>
+<div class="tw"><table>
+<tr><th>שחקנים פעילים ביום (DAU)</th><th>שחקנים בו־זמנית בשיא</th><th>הכנסה ליום לשחקן (ARPDAU)</th><th>הכנסה לחודש</th><th>עלות שרתים לחודש</th></tr>
+<tr><td>1,000</td><td>70–125</td><td>$0.05</td><td><b>~$1,500</b></td><td>$10–40</td></tr>
+<tr><td>5,000</td><td>330–625</td><td>$0.06</td><td><b>~$9,000</b></td><td>$65–160</td></tr>
+<tr><td>20,000</td><td>1,300–2,500</td><td>$0.08</td><td><b>~$48,000</b></td><td>$250–400</td></tr>
+<tr><td>50,000</td><td>3,300–6,000</td><td>$0.10</td><td><b>~$150,000</b></td><td>$400–800</td></tr>
+</table></div>
+<p class="small">לפני עמלות: Paddle בערך 5% + 50¢. Steam ‏30%. ב-MMO בריא 3–7% מהשחקנים משלמים בחודש, ובפורטלים 1–2%. ‏ARPDAU של $0.05 הוא בסיס סביר, ו-$0.15–0.25 נחשב מצוין. הנתונים ישנים יחסית, אז אלה סדרי גודל.</p>
+<div class="card">
+<h4>ספק תשלומים</h4>
+<p><b>Paddle</b> (‏5% + 50¢) או <b>Xsolla</b>. שניהם Merchant of Record: הם המוכר הרשמי, גובים מע"מ ומס מכירה בכל מדינה ומטפלים ב-chargebacks. ‏Xsolla עדיף אם יש הרבה שחקנים מברזיל ומדרום־מזרח אסיה (Pix וארנקים מקומיים). Stripe לבד מעביר את כל המע"מ העולמי אליך, אז לא בהתחלה.</p>
+<p><b>בישראל:</b> מתחילים כעוסק. עם MoR מוציאים לו חשבונית אחת כנותן שירות לתושב חוץ, ויש סיכוי ל-0% מע"מ כייצוא שירותים. <b>חובה לאמת מול רו"ח</b>. חברה בע"מ כשההכנסות מצדיקות.</p>
+<p class="src"><a href="https://www.paddle.com/pricing">Paddle</a> · <a href="https://xsolla.com/pricing">Xsolla</a> · <a href="https://secure.runescape.com/m=news/membership-and-bonds-price-change">מחירי מנוי OSRS 2026</a></p>
+</div>
+</section>
+
+<!-- 10 -->
+<section id="steam">
+<h2><span class="n">10</span>Steam ופורטלים</h2>
+<div class="card gold">
+<h4>התשובה לשאלה שלך על Steam</h4>
+<p><b>כן, אפשר, ומומלץ, אבל כחנות שנייה.</b> לוקחים את המשחק מהדפדפן, עוטפים ב-Electron (כמו ש-Vampire Survivors התחיל ב-HTML5), ומתחברים לאותם שרתים. השחקן מ-Steam והשחקן מהדפדפן משחקים באותו עולם.</p>
+<ul>
+<li><b>חשבון אחד:</b> החשבון שלנו הוא המקור. Steam הוא עוד דרך להתחבר, כמו Google או Discord. ‏Steam מאמת דרך Auth Ticket, ובאתר דרך OpenID של Steam.</li>
+<li><b>הכלל החשוב:</b> בתוך Steam כל רכישה עוברת דרך Steam Wallet (‏30% ל-Valve). אסור כפתור "קנה באתר" בתוך בילד ה-Steam. מחוץ ל-Steam, בדפדפן ובאתר שלנו, מוכרים בלי הגבלה. כך עובדים Albion Online ו-RuneScape.</li>
+<li><b>עלות:</b> ‏$100 לאפליקציה, ומקבלים אותם חזרה אחרי $1,000 הכנסה.</li>
+<li><b>דרך:</b> פותחים עמוד Steam מוקדם (wishlists), אחר כך Playtest, ‏Next Fest (רק פעם אחת לכל משחק, אז צריך לתזמן נכון) ו-Early Access.</li>
+<li><b>AI ב-Steam:</b> מינואר 2026 חובה להצהיר על תוכן שנוצר ב-AI במשחק ובשיווק. כלי פיתוח (כמוני) פטורים.</li>
+</ul>
+<p class="src"><a href="https://partner.steamgames.com/doc/store/freetoplay">Steam F2P</a> · <a href="https://partner.steamgames.com/doc/features/auth">Steam auth</a> · <a href="https://www.gamingonlinux.com/2018/03/albion-online-developer-explains-why-existing-owners-wont-see-a-steam-key/page=2">Albion ו-Steam Wallet</a></p>
+<p class="small">הכלל על קישור חיצוני בתוך Steam מגיע ממקורות משניים. לפני ההשקה נאשר מול התמיכה של Valve.</p>
+</div>
+<div class="tw"><table>
+<tr><th>ערוץ</th><th>מתאים?</th><th>הערות</th></tr>
+<tr><td><b>CrazyGames</b></td><td><span class="tag ok">כן, משפך שחקנים</span></td><td>מולטיפלייר מותר. הורדה ראשונה עד 50MB (אנחנו ב-21MB). קניות בתוך המשחק רק בהזמנה, דרך ה-Xsolla שלהם. בלי בלעדיות. ‏50M+ שחקנים בחודש</td></tr>
+<tr><td>Poki</td><td><span class="tag mid">רק "טעימה"</span></td><td>אין קניות בכלל, רק פרסומות. רוצים בלעדיות ל-5 שנים, ולא כדאי לחתום על זה. ‏625M שחקנים ב-2025</td></tr>
+<tr><td>Discord Activities</td><td><span class="tag no">עוד לא</span></td><td>מונטיזציה רק למפתחים מארה"ב, בריטניה והאיחוד האירופי</td></tr>
+<tr><td>Telegram Mini Apps</td><td><span class="tag no">לא ל-MMO</span></td><td>טוב לגרסה קלה מאוד</td></tr>
+<tr><td>Facebook</td><td><span class="tag no">סגור</span></td><td>Web Games נסגרו ב-30.9.2026</td></tr>
+<tr><td>itch.io</td><td><span class="tag info">לקהילה</span></td><td>alpha ו-devlogs. כמעט אין שם הכנסה</td></tr>
+</table></div>
+</section>
+
+<!-- 11 -->
+<section id="markets">
+<h2><span class="n">11</span>שווקים: מערב ומזרח</h2>
+<div class="tw"><table>
+<tr><th>סדר</th><th>שוק</th><th>למה</th><th>מה צריך</th></tr>
+<tr><td>1</td><td>ארה"ב, בריטניה, קנדה, אוסטרליה</td><td>שפה אחת, כוח קנייה גבוה, קהל OSRS ו-WoW</td><td>אנגלית, שרת EU ואחר כך US</td></tr>
+<tr><td>2</td><td>גרמניה, פולין, צרפת</td><td>פולין חזקה מאוד ב-MMO (Witcher!). גרמניה משלמת</td><td>DE ו-PL. מחירים באירו</td></tr>
+<tr><td>3</td><td>ברזיל</td><td>קהל MMO ענק ומעורב</td><td>PT-BR, תמחור אזורי, Pix (דרך Xsolla)</td></tr>
+<tr><td>4</td><td>דרום־מזרח אסיה</td><td>צומח, מחפש משחקים חינמיים</td><td>שרת בסינגפור כשמעל ~15% מהתנועה משם</td></tr>
+<tr><td>5</td><td>יפן, קוריאה</td><td>אוהבים קוסמטיקה. דרישות רגולציה</td><td>לוקליזציה מלאה. בקוריאה דירוג GRAC ונציג מקומי מעל סף מסוים</td></tr>
+<tr><td>✗</td><td>סין</td><td>צריך ISBN דרך מפרסם סיני. ב-2025 אושרו רק ~95 משחקים מיובאים</td><td>לא שווה את זה למפתח יחיד</td></tr>
+</table></div>
+<p class="src"><a href="https://respawn.outlookindia.com/gaming/gaming-news/china-approves-1771-games-in-2025-highest-since-2018">סין 2025</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12583229">חוק ה-loot boxes בקוריאה</a> · <a href="https://www.koreaherald.com/article/10593422">נציג מקומי בקוריאה</a></p>
+</section>
+
+<!-- 12 -->
+<section id="servers">
+<h2><span class="n">12</span>שרתים: כמה עולה, וכמה שחקנים</h2>
+<p class="lead">כאן התשובה לשאלה על השרת של ~$30 לחודש: כמה אנשים יכולים לשחק עליו, ומה קורה ב-$50, ‏$100 ו-$200.</p>
+<!--LOADTEST-->
+<h3>מחירים אמיתיים (נבדק 30.11.2026, לפני מע"מ)</h3>
+<div class="tw"><table>
+<tr><th>תקציב</th><th>מה מקבלים</th><th>הערה</th></tr>
+<tr><td><b>$8–20</b></td><td>OVH VPS-2 עד VPS-4 (4–8 vCPU משותפים), ‏Contabo, ‏Hostinger KVM 2–8 במבצע</td><td>מספיק ל-alpha עם חברים. ב-OVH יש הגנת DDoS כלולה</td></tr>
+<tr><td><b>~$30–40</b></td><td>Hetzner CPX32 (4 vCPU, ‏8GB, ‏20TB), ‏OVH Eco KS-GAME (שרת ייעודי, 4 ליבות)</td><td>"השרת של ה-$30" שדיברנו עליו</td></tr>
+<tr><td><b>~$50–65</b></td><td><b>Hetzner AX41</b>: שרת פיזי, 6 ליבות, ‏64GB, תעבורה ללא הגבלה (€59)</td><td>הכי הרבה ביצועים לדולר</td></tr>
+<tr><td><b>~$100–110</b></td><td><b>Hetzner AX42</b>: ‏8 ליבות Zen4, ‏64GB DDR5 (€99 + €49 חד־פעמי)</td><td>המקום הנכון אחרי שיש קהילה</td></tr>
+<tr><td><b>~$200–280</b></td><td>שני AX42, או OVH Game-2 (9800X3D עם DDoS למשחקים), או AX102 (16 ליבות)</td><td>אירופה ושרת ראשון בארה"ב</td></tr>
+</table></div>
+<p class="small">Hetzner העלו מחירים שלוש פעמים ב-2026, אז נבדוק שוב לפני שמזמינים. מחירי OVH "החל מ-" הם בדרך כלל עם התחייבות.</p>
+<h3>כמה שחקנים בו־זמנית לכל רמה <span class="est">(הערכה מבוססת מחקר + הבדיקה שלנו)</span></h3>
+<div class="tw"><table>
+<tr><th>רמה</th><th>Python, תהליך אחד (היום)</th><th>Python, אזור לכל ליבה</th><th>אחרי שכתוב החלק החם ל-Rust/Go</th></tr>
+<tr><td>~$30 (4–8 vCPU משותפים)</td><td>100–250</td><td>300–800</td><td>2,000–4,000</td></tr>
+<tr><td>~$60 (AX41)</td><td>150–300</td><td>800–1,500</td><td>4,000–8,000</td></tr>
+<tr><td>~$100 (AX42)</td><td>200–400</td><td>1,200–2,500</td><td>8,000–15,000</td></tr>
+<tr><td>~$200</td><td>200–400 (לא גדל)</td><td>2,500–5,000</td><td>15,000–25,000</td></tr>
+</table></div>
+<div class="card">
+<h4>שלושה דברים שצריך להבין</h4>
+<ul>
+<li><b>Python בתהליך אחד משתמש בליבה אחת בלבד.</b> לכן שרת יקר יותר לא עוזר לו. מה שעוזר הוא לפצל את העולם לאזורים, כל אזור בתהליך נפרד על ליבה משלו. זה כבר בתוכנית (פרק 3).</li>
+<li><b>תקרה לכל עולם, כמו ב-OSRS:</b> שם כל עולם מוגבל ל-2,000 שחקנים, והם פותחים עוד עולמות. אצלנו: World 1, World 2 וכן הלאה.</li>
+<li><b>יחס שחקנים:</b> שחקנים בו־זמנית בשיא ≈ פעילים ביום חלקי 8–15. כלומר 500 בו־זמנית ≈ ‏4,000–7,500 ביום ≈ ‏50–200 אלף רשומים.</li>
+</ul>
+</div>
+<h3>סולם הצמיחה: מה קונים ומתי</h3>
+<div class="tw"><table>
+<tr><th>שלב</th><th>שחקנים בו־זמנית</th><th>מה קונים</th><th>לחודש</th><th>מתי עוברים לשלב הבא</th></tr>
+<tr><td>alpha עם חברים</td><td>0–50</td><td>VPS אחד (OVH או Hetzner), קבצי המשחק ב-Cloudflare R2, ‏Postgres על אותו שרת עם גיבוי לילי ל-R2</td><td><b>$10–40</b></td><td>tick של אזור מעל 50ms, או ליבה מעל 60%</td></tr>
+<tr><td>חודש 1 אחרי פתיחה</td><td>50–200</td><td>פיצול לאזורים. ‏OVH VPS-4 או AX41</td><td>$25–65</td><td>CPU מעל 60% בשעת שיא</td></tr>
+<tr><td>חודש 3</td><td>200–800</td><td>AX42 ייעודי, DB מנוהל ($15–25), ניטור</td><td>$130–160</td><td>שיא מעל 60% מהתקרה, או הרבה שחקנים עם ping מעל 120</td></tr>
+<tr><td>חודש 6</td><td>800–2,000</td><td>שכתוב החלק החם, שרת כניסה נפרד, שרת בארה"ב</td><td>$250–400</td><td>עולם מלא מעל 70% מהזמן בשיא</td></tr>
+<tr><td>חודש 12</td><td>2,000–5,000+</td><td>כמה עולמות על כמה שרתים, ‏EU+US, ואסיה לפי תנועה</td><td>$400–800</td><td></td></tr>
+</table></div>
+<div class="grid2">
+<div class="card"><h4>קבצי המשחק ב-CDN, לא בשרת</h4><p>ב-<b>Cloudflare R2</b> אין תשלום על תעבורה יוצאת. ‏25MB × 10,000 שחקנים חדשים = 250GB, ועולה <b>$0</b>. ב-Bunny זה $2.5–7.5. כך שרת המשחק עוסק רק במשחק.</p></div>
+<div class="card"><h4>הגנה מ-DDoS בחינם</h4><p>המשחק רץ על <span class="ltr">wss://</span>, ולכן אפשר להעביר אותו דרך ה-proxy החינמי של Cloudflare, שתומך ב-WebSockets ומסתיר את כתובת השרת. ‏OVH כולל anti-DDoS. את Spectrum היקר לא צריך.</p></div>
+</div>
+<p class="src"><a href="https://www.hetzner.com/dedicated-rootserver/matrix-ax/">Hetzner AX</a> · <a href="https://www.ovhcloud.com/en-ie/vps/compare/">OVH VPS</a> · <a href="https://us.ovhcloud.com/bare-metal/game/">OVH Game</a> · <a href="https://developers.cloudflare.com/r2/pricing/">R2</a> · <a href="https://developers.cloudflare.com/network/websockets/">CF WebSockets</a> · <a href="https://oldschool.runescape.wiki/w/Worlds">OSRS worlds</a></p>
+</section>
+
+<!-- 13 -->
+<section id="tech">
+<h2><span class="n">13</span>טכנולוגיה: עד כמה אפשר להגיע בדפדפן</h2>
+<div class="grid3">
+<div class="stat"><div class="v">WebGPU</div><div class="l">Chrome/Edge, ‏Safari 26 (גם iOS), ‏Firefox ב-Windows. כ-85–90% מהמחשבים</div></div>
+<div class="stat"><div class="v">AAA 2016–18</div><div class="l">רמה ריאלית ב-60 FPS במחשב עם כרטיס מסך</div></div>
+<div class="stat"><div class="v">500–700MB</div><div class="l">תקרת זיכרון בטוחה לטאב באייפון</div></div>
+</div>
+<div class="tw"><table>
+<tr><th>מכשיר</th><th>איכות</th><th>מה בפנים</th></tr>
+<tr><td>מחשב עם כרטיס מסך</td><td><span class="tag ok">High</span></td><td>WebGPU, צללים ב-cascades, ‏SSAO, ‏bloom, ערפל, טקסטורות 2–4K לגיבורים, 100–200 דמויות על המסך</td></tr>
+<tr><td>לפטופ רגיל</td><td><span class="tag mid">Medium</span></td><td>צל אחד, ‏FXAA, טקסטורות 2K, רזולוציה 0.75–1.0. ‏60 FPS עם הקפדה על draw calls</td></tr>
+<tr><td>טלפון</td><td><span class="tag info">Low</span></td><td>WebGL2 או WebGPU, תאורה אפויה, בלי צללים חיים, 30–60 FPS</td></tr>
+</table></div>
+<div class="card">
+<h4>מה נעשה (לפי סדר)</h4>
+<ol>
+<li><b>KTX2/Basis לכל הטקסטורות:</b> פי 4–8 פחות זיכרון גרפי. זה הצעד הכי משמעותי לפני שמכניסים את חבילות הטירה והדנג'ן.</li>
+<li><b>meshopt</b> לגאומטריה (‏gltf-transform), ו-3–4 רמות LOD לכל מודל. ‏impostors לעצים ולבניינים רחוקים.</li>
+<li><b>מעבר ל-three.js WebGPURenderer</b>, עם נפילה אוטומטית ל-WebGL2. לא מחליפים מנוע.</li>
+<li><b>טעינה לפי אזור</b> ב-workers, ושמירה ב-cache כך שבכניסה השנייה המשחק עולה מיד.</li>
+<li><b>בחירת איכות אוטומטית</b> לפי מבחן של 5 שניות בכניסה.</li>
+</ol>
+<p class="small">משחקי דפדפן מצליחים (Hordes.io, ‏Krunker, ‏Drakensang Online, ‏Bloxd) כולם עם אזורים קטנים יחסית ומרחק ראייה מוגבל. אנחנו כבר מעליהם ויזואלית.</p>
+<p class="src"><a href="https://web.dev/blog/webgpu-supported-major-browsers">WebGPU בכל הדפדפנים</a> · <a href="https://threejs.org/manual/en/webgpurenderer">three.js WebGPU</a> · <a href="https://www.donmccurdy.com/2024/02/11/web-texture-formats/">טקסטורות לווב</a></p>
+</div>
+</section>
+
+<!-- 14 -->
+<section id="packs">
+<h2><span class="n">14</span>The Dungeons ו-Medieval Castle Mega Pack בדפדפן</h2>
+<div class="grid2">
+<div class="stat"><div class="v">Castle Pack: הורד ✓</div><div class="l">MedievalCastle_5.3.zip מ-Gumroad, ‏15.3GB: פרויקט UE 5.3 עם 759 מודלים, 1,048 טקסטורות ו-187 מפות. נפרס ל-<span class="ltr">(מחשב הבית)</span></div></div>
+<div class="stat"><div class="v">The Dungeons: להוריד שוב</div><div class="l">7.6GB, ‏1,138 קבצים. הפרויקט הישן שבו השתמשנו (Sunken Crypts, ‏T069) כבר לא בכוננים. יורד מחדש מה-Launcher, כי הוא בבעלותך</div></div>
+</div>
+<div class="grid2">
+<div class="card"><h4>מותר מבחינת רישיון?</h4>
+<p>ברישיון הסטנדרטי של Fab כתוב במפורש: "usage is not limited to Unreal Engine". אסור רק למכור או להפיץ את האסט עצמו כקובץ. חריגים: תוכן שמסומן <b>UE-Only</b> (בעיקר תוכן של Epic) ותוכן ברישיון Marketplace הישן.</p>
+<p><b>לבדוק בדף של כל חבילה:</b> שכתוב "Standard License" ושאין "UE-Only". ‏The Dungeons הוא של Meshingun Studio. ה-Castle Pack נקנה ב-Gumroad, ושם צריך לקרוא את תנאי היוצר.</p>
+<p class="small">בדפדפן כל קובץ אפשר להוריד מה-DevTools. לכן נאחד מודלים לחתיכות אזור אפויות, ולא נשלח אסט בודד כקובץ נקי. זה מה שנחשב "מאמץ סביר".</p></div>
+<div class="card"><h4>איך מקטינים</h4>
+<div class="flow"><span>UE 5.8: ייצוא FBX</span><i>←</i><span>Blender: הקטנה ל-10–30%, אפיית פרטים ל-normal map</span><i>←</i><span>LOD 1–3</span><i>←</i><span>glTF + meshopt + KTX2</span><i>←</i><span>חתיכות אזור</span></div>
+<p>זה בדיוק הצינור שכבר עובד אצלנו (הפונדק, המאפייה, העצים). למשל, המאפייה ירדה מ-87.7MB ל-1.46MB.</p></div>
+</div>
+<div class="card gold">
+<h4>התוכנית</h4>
+<ul>
+<li><b>The Dungeons:</b> הופך ל-<b>Sunken Crypts</b>. אזור סגור שנכנסים אליו דרך באר ישנה בכפר או מערה ביער. נטען רק כשנכנסים, ולכן לא משפיע על ה-FPS בחוץ. מתחילים ב-3–4 חדרים מהדמו (המנהרה, המערה עם הגשר, אולם הנרות), תקציב 15–25MB, ותאורה אפויה במקום 312 אורות חיים.</li>
+<li><b>Castle Mega Pack:</b> הופך ל-<b>Thornkeep</b>. מתחילים משער, חומה, חצר ושוק. תקציב 20–30MB לאזור.</li>
+<li><b>מתי:</b> לפי מה שביקשת, זה הדבר האחרון בסבב הנוכחי. אם לא יספיק, ייכנס להמשך יום שני.</li>
+</ul>
+</div>
+</section>
+
+<!-- 15 -->
+<section id="marketing">
+<h2><span class="n">15</span>שיווק בלי תקציב</h2>
+<figure><img loading="lazy" decoding="async" src="img/mock/10_short.jpg"><figcaption><span class="badge b-mock">מוקאפ</span><b>פריים לסרטון קצר:</b> "I'm building an MMO that runs in your browser", עם "link in bio".</figcaption></figure>
+<div class="tw"><table>
+<tr><th>פלטפורמה</th><th>מה עובד</th><th>קצב</th></tr>
+<tr><td>TikTok / Shorts / Reels</td><td>הוק בשנייה הראשונה, פחות מ-15 שניות, קריאה לפעולה. כפר חם מול דנג'ן אפל, באגים מצחיקים, "MMO בדפדפן", XP שעולה, בחירה בקוויסט</td><td>1–2 ביום, אותו סרטון בשלוש הפלטפורמות</td></tr>
+<tr><td>YouTube ארוך</td><td>devlog עם סיפור: "חודש של בניית דנג'ן עם סוכני AI"</td><td>כל 2–3 שבועות</td></tr>
+<tr><td>Reddit</td><td>r/IndieDev, ‏Screenshot Saturday ב-r/gamedev, ‏r/MMORPG (לבדוק חוקים). לינק "שחק עכשיו בדפדפן"</td><td>פעם בחודש לכל subreddit</td></tr>
+<tr><td>קבוצות פייסבוק</td><td>נוסטלגיה של RuneScape: "רוח 2004 בדפדפן שלך". קודם משתתפים, ורק אחר כך לינק</td><td>שבועי</td></tr>
+<tr><td>Pinterest / Instagram</td><td>קונספט ארט ו-moodboards של הכפר, עם לינק לאתר</td><td>משני</td></tr>
+<tr><td>Discord</td><td>הבית של הקהילה והשער ל-alpha (כמו ש-Pax Dei עשו)</td><td>כל יום</td></tr>
+</table></div>
+<div class="grid2">
+<div class="card"><h4>משפיענים בלי כסף</h4>
+<ul><li><b>קוד יוצר:</b> 30% מרכישות קוסמטיקה דרך הקוד שלו, תואר במשחק, ‏NPC על שמו, וגישה מוקדמת.</li>
+<li>יוצרים עם 1K–50K עוקבים שמשחקים OSRS, ‏Brighter Shores או משחקים נעימים. הודעה אישית עם קליפ של 20 שניות ולינק.</li>
+<li>Keymailer, בחינם עד ~10 בחודש.</li></ul></div>
+<div class="card red"><h4>המשפיענים מ-AI: כן, אבל בזהירות</h4>
+<ul><li>גיימרים מענישים מהר: Postal בוטל יום אחרי טריילר AI, ו-ARK נאלצו להוריד טריילר.</li>
+<li><b>מותר:</b> דמות מתוך העולם, למשל "בעל הפונדק מספר חדשות", עם סימון AI גלוי. וגם עריכה, תרגום וכתוביות.</li>
+<li><b>אסור:</b> "גיימר עצמאי" מזויף שמשבח את המשחק. לפי ה-FTC זה פרסום שחייב גילוי, וגם TikTok, ‏YouTube ו-Meta דורשים תווית.</li>
+<li>הסיפור "מפתח אחד + סוכני AI בונים MMO" הוא יתרון אם מספרים אותו בגלוי.</li></ul></div>
+</div>
+<h3>לוח שנה ומדדים <span class="est">(יעדים משוערים, נעדכן אחרי חודש 3)</span></h3>
+<div class="tw"><table>
+<tr><th>חודשים</th><th>שלב</th><th>תפוקה בשבוע</th><th>יעד בסוף</th></tr>
+<tr><td>1–3</td><td>pre-alpha: עמוד Steam, ‏Discord ולינק שמיש</td><td>7–10 שורטס, devlog כל שבועיים</td><td>3–5K עוקבים, 500 ב-Discord, ‏1–2K wishlists</td></tr>
+<tr><td>4–6</td><td>alpha סגור (סופי שבוע ב-Discord)</td><td>10–14 שורטס, 20 פניות ליוצרים</td><td>15K עוקבים, 2K ב-Discord, ‏5K wishlists, ‏50–100 בו־זמנית</td></tr>
+<tr><td>7–9</td><td>beta פתוח בדפדפן, ‏CrazyGames, ‏Steam Playtest</td><td>14 שורטס, ‏patch notes בווידאו</td><td>40K עוקבים, 5K ב-Discord, ‏10–15K wishlists, ‏200–300 בו־זמנית</td></tr>
+<tr><td>10</td><td>Steam Next Fest</td><td>כל יום + לייבים</td><td>+1.5–3K wishlists</td></tr>
+<tr><td>11–12</td><td>השקה: דפדפן + Steam Early Access</td><td>כל יום + יוצרים ביום ההשקה</td><td>500–2,000 בו־זמנית, ‏D7 retention ‏15%+</td></tr>
+</table></div>
+<p class="small">לקח מ-Brighter Shores: 100K wishlists הביאו 21K שחקנים בו־זמנית בהשקה, אבל הביקורות ירדו ל-Mixed. מה שקובע הוא שהשחקנים נשארים, לא כמה צפיות היו.</p>
+<p class="src"><a href="https://www.gamedeveloper.com/game-platforms/from-400-to-20-000-wishlists-with-1-video-how-tiktok-can-make-your-game-go-viral">The Matriarch ב-TikTok</a> · <a href="https://steamdb.info/app/2791440/charts">Brighter Shores</a> · <a href="https://playpaxdei.com/en-us/news/playtest/save-the-date-the-wilderness-alpha-is-coming-on-april-23">Pax Dei Discord alpha</a> · <a href="https://www.infolawgroup.com/insights/2023/8/11/virtual-influencers-are-now-officially-regulated-endorsersunless-theyre-spokespersons">FTC ומשפיענים וירטואליים</a></p>
+</section>
+
+<!-- 16 -->
+<section id="roadmap">
+<h2><span class="n">16</span>מפת דרכים: דצמבר 2026 עד דצמבר 2027</h2>
+<div class="timeline">
+<div class="tl card"><div class="when">שלב 0 · דצמבר 2026 · יסודות</div>
+<ul><li><b>טכני:</b> חשבונות (אימייל, ‏Google, ‏Discord), ‏Postgres, ‏CDN ב-R2, צינור KTX2+meshopt, רמות איכות, טלמטריה.</li>
+<li><b>תוכן:</b> סיום אזור 1 (קוויסטים 1–12), 3 סקילים ראשונים (Woodcutting, ‏Fishing, ‏Cooking).</li>
+<li><b>שיווק:</b> שם סופי, Discord, ‏TikTok ו-YouTube. מתחילים לפרסם.</li></ul></div>
+<div class="tl card"><div class="when">שלב 1 · ינואר–פברואר 2027 · alpha "The Vale"</div>
+<ul><li>Sunken Crypts (‏The Dungeons), בוס ראשון ל-3–5 שחקנים.</li><li>Mining, ‏Smithing ו-Crafting, וקרפטינג אמיתי.</li><li>alpha בסופי שבוע דרך Discord, 50–100 שחקנים. שרת של $10–40.</li><li>עמוד Steam נפתח.</li></ul></div>
+<div class="tl card"><div class="when">שלב 2 · מרץ–אפריל · עולם גדל</div>
+<ul><li>Hollowmere ו-Greyhollow Mines. ‏Act I של הסיפור הראשי.</li><li>Rogue ו-Cleric/Druid. עצי טאלנטים מלאים.</li><li>מסחר בין שחקנים, Knucklebones, אירוע עולם ראשון.</li><li>alpha סגור, 300–500 שחקנים. פיצול לאזורים, AX41.</li></ul></div>
+<div class="tl card"><div class="when">שלב 3 · מאי–יוני · Thornkeep ופתיחה</div>
+<ul><li>Thornkeep (‏Castle Pack): ‏Trading Post, גילדות, פלגים.</li><li>חנות קוסמטיקה ו-Founder Packs (הכנסה ראשונה).</li><li>beta פתוח בדפדפן + גרסה קלה ל-CrazyGames.</li><li>AX42, ‏DB מנוהל.</li></ul></div>
+<div class="tl card"><div class="when">שלב 4 · יולי–ספטמבר · Season 1: The Ashen Harvest</div>
+<ul><li>Barrow Downs ו-Ashen Marches. דנג'ן ל-5 שחקנים, ‏world boss שבועי.</li><li>Season Pass קוסמטי ראשון. בית ורהיטים.</li><li>Steam Playtest. גרמנית, פולנית ופורטוגזית (ברזיל).</li><li>שכתוב החלק החם בשרת ל-Rust/Go, ושרת בארה"ב.</li></ul></div>
+<div class="tl card"><div class="when">שלב 5 · אוקטובר–דצמבר · השקה</div>
+<ul><li>Steam Next Fest באוקטובר, ואז Early Access ו-1.0 בדפדפן בנובמבר–דצמבר.</li><li>Port Saltmere, דיג בים ושייט. ‏Season 2.</li><li>שקילת מנוי. כמה עולמות. אסיה לפי תנועה.</li></ul></div>
+</div>
+</section>
+
+<!-- 17 -->
+<section id="ai">
+<h2><span class="n">17</span>מכונת התוכן: איך AI נותן לנו קצב של צוות</h2>
+<p class="lead">ההבדל שלנו מול סטודיו רגיל: תוכן חדש יוצא כל שבוע, לא כל רבעון.</p>
+<div class="grid2">
+<div class="card"><h4>קוויסטים</h4>
+<div class="flow"><span>תנ"ך עולם + דפי דמויות</span><i>←</i><span>סוכן כותב גרף קוויסט ודיאלוג (בפורמט content/quests.py)</span><i>←</i><span>עריכה: אני + אתה</span><i>←</i><span>בוט משחק את הקוויסט מההתחלה עד הסוף</span><i>←</i><span>עולה לשרת</span></div>
+<p class="small">יעד: 2–3 קוויסטים בשבוע, אירוע אחד בחודש, ואזור כל חודשיים.</p></div>
+<div class="card"><h4>אמנות</h4>
+<div class="flow"><span>החבילות שכבר שלך (Fab, ‏Gumroad)</span><i>←</i><span>UE→Blender→glTF</span><i>←</i><span>בדיקת תקציב (MB, משולשים)</span><i>←</i><span>צילום אמיתי לאישור</span></div>
+<p class="small">מוקאפים ב-GPT Image דרך המנוי שלך, וכל המוקאפים כאן נעשו כך.</p></div>
+</div>
+<div class="card"><h4>שומרי איכות (כדי שזה לא יהיה "AI slop")</h4>
+<ul><li>כל קוויסט עובר את השאלה "מה הטוויסט, ומה הבחירה?". אם אין, הוא לא עולה.</li><li>כל אזור מקבל צילומים אמיתיים ואישור שלך לפני פתיחה.</li><li>בוטים מריצים כל לילה: קוויסטים, קרב, מסחר, ובדיקת עומס.</li><li>אין טקסט AI גנרי בדיאלוגים: מילון סגנון ומילים אסורות (כמו בכתיבה שלי לך).</li></ul></div>
+</section>
+
+<!-- 18 -->
+<section id="names">
+<h2><span class="n">18</span>שמות אפשריים למשחק</h2>
+<p class="lead">בדקתי כל שם ב-Steam, ב-itch, בחיפוש כללי וב-.com. סימן מסחרי עוד לא נבדק לעומק (USPTO ו-EUIPO, קטגוריות 9 ו-41). זה הצעד הבא אחרי שתבחר.</p>
+<div class="tw"><table>
+<tr><th>שם</th><th>משמעות</th><th>מה מצאתי</th><th>מצב</th></tr>
+<tr><td><b>Brackenwatch</b></td><td>"משמר השרכים". השם של הכפר ושל הפרויקט היום</td><td>אין משחק בשם הזה. ה-.com רשום ולא פעיל, אז <span class="ltr">brackenwatch.gg</span> או <span class="ltr">playbrackenwatch.com</span></td><td><span class="tag ok">פנוי</span></td></tr>
+<tr><td><b>Wyrdmoor</b></td><td>"ביצת הגורל". גריטי ומסתורי</td><td>לא נמצא כלום, וה-.com נראה פנוי</td><td><span class="tag ok">פנוי</span></td></tr>
+<tr><td><b>Lanternfall</b></td><td>"נפילת הפנסים". מתחבר ישר ל-The Ash Blight</td><td>שני משחקים קטנים ב-itch ו-Lanternfell באסטרטגיה. ה-.com חונה</td><td><span class="tag mid">זהירות</span></td></tr>
+<tr><td>Kindlewood</td><td>"יער ההצתה". חם</td><td>אין משחק. ה-.com כנראה למכירה</td><td><span class="tag mid">זהירות</span></td></tr>
+<tr><td>Thornvale</td><td>"עמק הקוצים"</td><td>אין משחק. ה-.com למכירה ב-BrandBucket. קרוב ל-Thornwatch (משחק לוח רשום)</td><td><span class="tag mid">זהירות</span></td></tr>
+<tr><td>Elderwatch</td><td>"משמר הזקנים"</td><td>אין משחק. ה-.com רשום</td><td><span class="tag mid">זהירות</span></td></tr>
+<tr><td>Lanternvale</td><td>"עמק הפנסים"</td><td>אין משחק. ה-.com רשום</td><td><span class="tag mid">זהירות</span></td></tr>
+<tr><td>Hollowmere</td><td>שם האגם במפה</td><td>שני משחקי דפדפן קטנים בשם הזה</td><td><span class="tag mid">זהירות</span></td></tr>
+<tr><td>Hearthvale</td><td></td><td><b>כבר קיים MMORPG בדפדפן בשם הזה</b></td><td><span class="tag no">תפוס</span></td></tr>
+<tr><td>Emberwake / Emberhold / Ashen Hearth</td><td></td><td>משחקים קיימים או סטודיו בשם הזה</td><td><span class="tag no">תפוס</span></td></tr>
+</table></div>
+<div class="card gold"><b>ההמלצה שלי:</b> <b>Brackenwatch</b> כשם המשחק. הוא ייחודי, כבר שלנו, ונשמע כמו מקום אמיתי. אם תרצה משהו שקל יותר לזכור ולאיית, <b>Wyrdmoor</b>. ואם The Ash Blight נבחר, <b>Lanternfall</b> מתאים כשם להרחבה הראשונה ("Brackenwatch: Lanternfall").</div>
+</section>
+
+<!-- 19 -->
+<section id="decide">
+<h2><span class="n">19</span>מה אני צריך ממך</h2>
+<div class="card gold">
+<ol>
+<li><b>סיפור:</b> לאשר את A (The Ash Blight) עם B ו-D כמערכות, או לבחור אחר.</li>
+<li><b>שם:</b> לבחור 1–3 מהרשימה. אחרי זה אבדוק דומיין וסימן מסחרי לעומק.</li>
+<li><b>NC Village Life Animation Pack:</b> המבצע ב-Fab נגמר ב-1.12. אם אתה קונה, אני מכניס אותו לסקילים ול-NPC.</li>
+<li><b>The Dungeons:</b> לא מצאתי את התיקייה בכוננים (הפרויקט הישן הועבר או נמחק). אוריד אותו מחדש דרך ה-Launcher, כי הוא כבר שלך. אין צורך באישור נוסף, רק לידיעתך.</li>
+<li><b>Founder Packs:</b> לאשר עקרונית $15, ‏$35 ו-$80, כקוסמטיקה בלבד.</li>
+<li><b>רו"ח:</b> שאלה אחת לרו"ח על MoR ומע"מ על ייצוא שירותים, לפני ההכנסה הראשונה.</li>
+</ol>
+</div>
+</section>
+
+</main>
+</div>
+
+<footer>Brackenwatch · Master Plan v2 · פלינט · 30.11.2026 · מוקאפים: GPT Image (Codex, המנוי שלך) · צילומים: בילד R08</footer>
+<div class="lightbox" id="lb"><img></div>
+<script>
+const lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{li.src=i.src;lb.style.display='flex'});
+lb.onclick=()=>lb.style.display='none';
+</script>
+<button id="tocbtn" type="button">☰ תוכן</button><div id="tocbg"></div>
+<script>
+(function(){var b=document.body,btn=document.getElementById('tocbtn');
+btn.onclick=function(){b.classList.toggle('toc')};
+document.getElementById('tocbg').onclick=function(){b.classList.remove('toc')};
+document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){b.classList.remove('toc')})});})();
+</script>
+</body>
+</html>
