@@ -81,23 +81,36 @@ footer{color:var(--mute);text-align:center;padding:40px;border-top:1px solid var
 figure img{height:auto}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
 .tw table{margin:0;min-width:520px}
-#tocbtn,#tocbg{display:none}
-@media (max-width:1000px){
- body{font-size:16px;line-height:1.65}
+#topbar,#tocbtn,#tocbg{display:none}
+/* phones: also when the browser asks for the desktop site (wide viewport but touch) */
+@media (max-width:1000px), (pointer:coarse) and (max-device-width:1000px){
+ html,body{overflow-x:hidden;max-width:100%}
+ body{font-size:16px;line-height:1.65;padding-top:52px}
+ #topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;position:fixed;top:0;left:0;right:0;height:52px;z-index:70;
+   background:#0c0a09;border-bottom:1px solid var(--line);padding:0 12px}
+ #topbar .t{color:var(--gold);font:700 16px "Segoe UI",Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #topbar button{flex:none;background:var(--gold);color:#1a120b;border:0;border-radius:22px;padding:8px 16px;font:700 16px "Segoe UI",Arial,sans-serif}
+ .hero img{top:0;left:0;right:0;bottom:0}
  .hero{min-height:62vh}
  .hero .in{padding:0 18px 30px}
  .hero h1{font-size:34px}
  .hero p{font-size:16px}
  .pill{font-size:12px;padding:2px 10px}
  .layout{padding:14px 14px 90px;gap:0}
- nav.side{position:fixed;top:0;bottom:0;right:0;width:84vw;max-width:340px;max-height:none;z-index:60;border-radius:0;
-   transform:translateX(105%);transition:transform .25s ease;padding:18px 8px 80px;overflow-y:auto}
- body.toc nav.side{transform:none}
- nav.side a{padding:9px 12px;font-size:16px}
- #tocbg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:55}
+ .layout{grid-template-columns:minmax(0,1fr)!important}
+ .layout>*{min-width:0;max-width:100%}
+ img,video,iframe{max-width:100%}
+ pre,code{white-space:pre-wrap;word-break:break-word}
+ nav.side{display:none;position:fixed;top:52px;bottom:auto;right:0;left:auto;width:86%;max-width:360px;height:calc(100vh - 52px);height:calc(100dvh - 52px);max-height:none;z-index:60;border-radius:0;
+   padding:12px 8px 40px;overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:-8px 0 30px rgba(0,0,0,.7)}
+ body.toc nav.side{display:block}
+
+ nav.side a{padding:10px 12px;font-size:16px}
+ #tocbg{position:fixed;top:52px;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:55}
  body.toc #tocbg{display:block}
- #tocbtn{display:flex;align-items:center;gap:6px;position:fixed;bottom:16px;left:16px;z-index:70;background:var(--gold);color:#1a120b;
+ #tocbtn{display:none!important;position:fixed;bottom:16px;left:16px;z-index:70;background:var(--gold);color:#1a120b;
    border:0;border-radius:28px;padding:11px 18px;font:700 15px "Segoe UI",Arial,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+ body.toc #tocbtn{display:none}
  h2{font-size:26px;margin:40px 0 6px}
  h2 .n{font-size:19px}
  h3{font-size:19px}
@@ -108,7 +121,7 @@ figure img{height:auto}
  figcaption{font-size:14px;padding:8px 12px}
  .flow span{padding:5px 9px;font-size:14px}
  ul,ol{padding-right:18px}
- section{scroll-margin-top:10px}
+ section,h2,[id]{scroll-margin-top:62px}
 }
 </style>
 </head>
@@ -1003,10 +1016,12 @@ const lb=document.getElementById('lb'),li=lb.querySelector('img');
 document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{li.src=i.src;lb.style.display='flex'});
 lb.onclick=()=>lb.style.display='none';
 </script>
-<button id="tocbtn" type="button">☰ תוכן</button><div id="tocbg"></div>
+<div id="topbar"><span class="t">Brackenwatch · תוכנית אב</span><button id="menubtn" type="button">☰ תפריט</button></div>
+<button id="tocbtn" type="button">☰ פרקים</button><div id="tocbg"></div>
 <script>
-(function(){var b=document.body,btn=document.getElementById('tocbtn');
-btn.onclick=function(){b.classList.toggle('toc')};
+(function(){var b=document.body;
+function tg(){b.classList.toggle('toc')}
+document.getElementById('tocbtn').onclick=tg;document.getElementById('menubtn').onclick=tg;
 document.getElementById('tocbg').onclick=function(){b.classList.remove('toc')};
 document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){b.classList.remove('toc')})});})();
 </script>
